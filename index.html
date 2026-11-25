@@ -256,9 +256,9 @@ const SITES = [
 /* 解決の具体策（上の段）：1ページの紹介サイトと、提案サイトの本体。日本語では日本語版へ */
 const STEER = 'https://tamorist.github.io/steering/';
 const PLAN = {
-  ja: { rw: ['1ページで知る', 'ルールを書き換える', '減らすと損をするルールを、減らすほど得をするルールへ。提案の全体を、図とやさしい言葉で1ページに。', 'サイトへ ↗'],
+  ja: { rw: ['1ページで知る', 'ルールを書き換える', '減らすと損をするルールを、減らすほど得をするルールへ。提案の全体を、図とやさしい言葉で1ページに。', 'サイトへ ↗', '補足：負担の分け方の考え方（犯人探しの、その先へ）'],
         st: ['提案の本体', '限界の内側で、舵を取る', 'Planetary OS・Youth GCC・Global Citizen Will Platform。3つの提案の全文と、還元シミュレーター、参加の案内。', [['絵で見る提案（約6分）', 'pictures/'], ['1ページ概要', 'overview/'], ['はじめての方へ', 'start/'], ['シミュレーター', 'tools/simulator/']]] },
-  en: { rw: ['ON ONE PAGE', 'Rewrite the Rules', 'From rules where cutting is a losing move to rules where it pays: the whole proposal on one page, in plain words and pictures.', 'Visit ↗'],
+  en: { rw: ['ON ONE PAGE', 'Rewrite the Rules', 'From rules where cutting is a losing move to rules where it pays: the whole proposal on one page, in plain words and pictures.', 'Visit ↗', 'Companion: how the load is shared (Beyond Blame)'],
         st: ['THE FULL PROPOSAL', 'Steering Within Limits', 'Planetary OS, the Youth GCC and the Global Citizen Will Platform: the three proposals in full, a dividend simulator, and how to join.', [['In pictures (6 min)', 'pictures/'], ['One-page overview', 'overview/'], ['Start here', 'start/'], ['Simulator', 'tools/simulator/']]] },
 };
 /* 提案の土台にある考え方（下の段）：基本原理と構想をまとめた記事 */
@@ -302,7 +302,8 @@ function render() {
         <p>${t.desc}</p><span class="for">${t.for}</span><span class="go">${go}</span></span></a>`;
   }).join('');
   const P = PLAN[lang], sb = STEER + (lang === 'ja' ? 'ja/' : '');
-  $('plan').innerHTML = `<a href="https://tamorist.github.io/rewrite/${lang === 'ja' ? '?lang=ja' : ''}"><small>${P.rw[0]}</small><b>${P.rw[1]}</b><p>${P.rw[2]}</p><span class="go">${P.rw[3]}</span></a>
+  const rq = lang === 'ja' ? '?lang=ja' : '', rw = 'https://tamorist.github.io/rewrite/';
+  $('plan').innerHTML = `<div><small>${P.rw[0]}</small><b><a href="${rw}${rq}" style="color:inherit;text-decoration:none">${P.rw[1]} ↗</a></b><p>${P.rw[2]}</p><div class="sub"><a href="${rw}${rq}">${P.rw[3]}</a><a href="${rw}roles/${rq}">${P.rw[4]}</a></div></div>
     <div><small>${P.st[0]}</small><b><a href="${sb}" style="color:inherit;text-decoration:none">${P.st[1]} ↗</a></b><p>${P.st[2]}</p><div class="sub">${P.st[3].map(([t, u]) => `<a href="${sb}${u}">${t}</a>`).join('')}</div></div>`;
   $('props').innerHTML = PROPS[lang].map(([k, t, u]) => `<a href="${u}"><small>${k}</small><b>${t}</b></a>`).join('');
 }

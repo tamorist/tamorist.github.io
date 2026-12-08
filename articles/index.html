@@ -46,6 +46,13 @@
   section { padding: 34px 0 10px; }
   h2 { font-size: 20px; margin: 0 0 12px; font-weight: 900; }
 
+  /* 目次とプロフィール */
+  .official { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .official > div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: var(--bg2); border: 1px solid var(--faint); border-radius: 12px; padding: 10px 12px; }
+  .official small { width: 100%; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
+  .official a { font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid var(--faint); background: var(--bg); border-radius: 999px; padding: 3px 11px; }
+  .official a:hover { border-color: var(--ink); }
+  @media (max-width: 640px) { .official { grid-template-columns: 1fr; } }
   /* 今日の1本 */
   .today { background: var(--bg2); border: 1px solid var(--faint); border-left: 5px solid #c75c1a; border-radius: 0 16px 16px 0; padding: 18px 20px; }
   .today .lbl { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #a04a14; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -121,6 +128,10 @@
   .item .foot button { font: inherit; font-size: 12.5px; background: none; border: 0; padding: 0; color: var(--acc); cursor: pointer; text-decoration: underline; text-align: left; }
   .item .foot a { color: var(--acc); }
   mark { background: #fbe7a1; color: inherit; border-radius: 2px; }
+  .more { overflow-anchor: none; }
+  @keyframes flash { from { background: #fbe7a1; } to { background: transparent; } }
+  .item.flash { animation: flash 1.6s ease-out; }
+  tr.flash td { animation: flash 1.6s ease-out; }
   .more { display: block; margin: 16px auto 0; font: inherit; font-size: 14px; font-weight: 700; background: var(--bg2); border: 1px solid var(--faint); border-radius: 999px; padding: 8px 20px; cursor: pointer; color: var(--ink); }
   .empty { padding: 20px; text-align: center; color: var(--muted); }
   .note { font-size: 12.5px; color: var(--muted); margin-top: 26px; }
@@ -148,7 +159,21 @@
   </div>
 </header>
 
-<section>
+<section style="padding-top:22px">
+  <div class="wrap">
+    <div class="official">
+      <div><small>note <span class="ja">（日本語）</span><span class="en">(Japanese)</span></small>
+        <a href="https://note.com/ttmori/n/n74c998c7c110" rel="noopener">📑 <span class="ja">全体の目次（Top記事）</span><span class="en">Index page (Top)</span></a>
+        <a href="https://note.com/ttmori" rel="noopener">👤 <span class="ja">プロフィール・全記事</span><span class="en">Profile &amp; all posts</span></a></div>
+      <div><small>Substack <span class="ja">（英語）</span><span class="en">(English)</span></small>
+        <a href="https://ttmori.substack.com/p/welcome" rel="noopener">📑 <span class="ja">全体の目次（Welcome）</span><span class="en">Index page (Welcome)</span></a>
+        <a href="https://substack.com/@ttmori" rel="noopener">👤 <span class="ja">プロフィール</span><span class="en">Profile</span></a>
+        <a href="https://ttmori.substack.com/" rel="noopener">✉️ <span class="ja">購読（無料）</span><span class="en">Subscribe (free)</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:18px">
   <div class="wrap">
     <div class="today" id="today"></div>
   </div>
@@ -186,7 +211,7 @@
 <footer>
   <div class="wrap">
     <a href="../" data-keeplang><span class="ja">← ClimateWatchMan（すべてのサイト）</span><span class="en">← ClimateWatchMan (all sites)</span></a> ·
-    <a href="https://note.com/ttmori">note</a> · <a href="https://substack.com/@ttmori">Substack</a> · <a href="https://x.com/ttmori">X</a>
+    note：<a href="https://note.com/ttmori/n/n74c998c7c110"><span class="ja">目次</span><span class="en">index</span></a> / <a href="https://note.com/ttmori"><span class="ja">プロフィール</span><span class="en">profile</span></a> · Substack：<a href="https://ttmori.substack.com/p/welcome"><span class="ja">目次</span><span class="en">index</span></a> / <a href="https://substack.com/@ttmori"><span class="ja">プロフィール</span><span class="en">profile</span></a> · <a href="https://x.com/ttmori">X</a>
   </div>
 </footer>
 
@@ -383,7 +408,15 @@ document.addEventListener('click', e => {
   if (sb) { st.series = sb.dataset.series; st.shown = 100; renderFilters(); renderList(); $('find').scrollIntoView({ behavior: 'smooth' }); return; }
   if (e.target.closest('[data-clear-series]')) { st.series = ''; st.shown = 30; renderFilters(); renderList(); return; }
   if (e.target.closest('#another')) { st.todayOffset++; renderToday(); return; }
-  if (e.target.closest('#more')) { st.shown = Math.max(st.shown, st.view === 'table' ? 100 : 30) + (st.view === 'table' ? 100 : 30); renderList(); return; }
+  if (e.target.closest('#more')) {
+    const sel = st.view === 'table' ? '#results tbody tr' : '#results .item';
+    const before = document.querySelectorAll(sel).length;
+    st.shown = Math.max(st.shown, st.view === 'table' ? 100 : 30) + (st.view === 'table' ? 100 : 30); renderList();
+    // 追加された最初の記事まで移動して、増えたことが見えるようにする
+    const first = document.querySelectorAll(sel)[before];
+    if (first) { first.classList.add('flash'); window.scrollTo({ top: first.getBoundingClientRect().top + scrollY - 110, behavior: 'smooth' }); }
+    return;
+  }
   const vb = e.target.closest('.vt button');
   if (vb) { st.view = vb.dataset.view; try { localStorage.setItem('cwm-articles-view', st.view); } catch (e) {} renderList(); return; }
   const sh = e.target.closest('th button[data-sort]');

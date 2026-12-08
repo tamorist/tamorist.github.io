@@ -5,7 +5,11 @@
    "democracy",
    "society"
   ],
-  "level": 2
+  "level": 2,
+  "series": {
+   "ja": "気候変動関連の情報発信",
+   "en": "Climate communication"
+  }
  },
  "n19c5fef75760": {
   "kind": "article",
@@ -38,5 +42,15 @@
  "climate-issue-discussion-with-ai": {
   "kind": "guide",
   "level": 1
+ },
+ "n3648af13baea": {
+  "kind": "guide",
+  "level": 1
+ },
+ "n2a240121e98d": {
+  "series": {
+   "ja": "気候変動関連の情報発信",
+   "en": "Climate communication"
+  }
  }
 }

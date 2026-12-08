@@ -40,6 +40,7 @@ SERIES = [
     (r"YouTube動画等|気候変動を観る", "気候変動を観る（動画紹介）", "Watching climate change (videos)", [], 1),
     (r"気候変動の未来", "気候変動の未来", "The future of climate change", ["science"], 1),
     (r"気候危機の構造", "気候危機の構造", "The structure of the climate crisis", ["society"], 2),
+    (r"気候変動関連の情報発信", "気候変動関連の情報発信", "Climate communication", ["democracy", "society"], 2),
     (r"危機に直面する地球", "危機に直面する地球", "Earth in crisis", ["science"], 2),
 ]
 

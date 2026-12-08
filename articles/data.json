@@ -1,6 +1,25 @@
 {
-"updated": "2026-12-07",
+"updated": "2026-12-08",
 "articles": [
+{
+"id": "n3648af13baea",
+"src": "note",
+"lang": "ja",
+"title": "気候変動関連の情報発信（Top）",
+"url": "https://note.com/ttmori/n/n3648af13baea",
+"date": "2026-12-08",
+"series": {
+"ja": "気候変動関連の情報発信",
+"en": "Climate communication"
+},
+"themes": [
+"democracy",
+"society"
+],
+"level": 1,
+"kind": "guide",
+"excerpt": "1. （動画紹介と分析）「ケビン・アンダーソン：地球温暖化を2℃に抑える扉は閉じつつある」ほか 2. 「国家緊急ブリーフィング（NEB）」と映画が動かした英国の社会と議会――科学的現実、請願討論、そして「市民から問いかける民主主義」の現在地 ＞ トップページ： 最後に ・・・▼ 「静かな革命」の呼びかけ："
+},
 {
 "id": "n179cb9301949",
 "src": "note",
@@ -8,7 +27,10 @@
 "title": "「国家緊急ブリーフィング（NEB）」と映画が動かした英国の社会と議会――科学的現実、請願討論、そして「市民から問いかける民主主義」の現在地",
 "url": "https://note.com/ttmori/n/n179cb9301949",
 "date": "2026-12-07",
-"series": null,
+"series": {
+"ja": "気候変動関連の情報発信",
+"en": "Climate communication"
+},
 "themes": [
 "democracy",
 "society"
@@ -24,7 +46,10 @@
 "title": "（動画紹介と分析）「ケビン・アンダーソン：地球温暖化を2℃に抑える扉は閉じつつある」ほか",
 "url": "https://note.com/ttmori/n/n2a240121e98d",
 "date": "2026-12-07",
-"series": null,
+"series": {
+"ja": "気候変動関連の情報発信",
+"en": "Climate communication"
+},
 "themes": [
 "science"
 ],

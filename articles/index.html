@@ -109,6 +109,15 @@
   .tbl .src { font-weight: 800; font-size: 11.5px; } .tbl .src.note { color: #2a9d79; } .tbl .src.substack { color: #d0571b; }
   @media (max-width: 640px) { .tbl .hk { display: none; } .tbl td, .tbl th { padding: 5px 5px; } .tbl { font-size: 13px; } .tbl td.d { font-size: 11px; } .tbl .th-t { display: none; } .tbl .tag { font-size: 10.5px; padding: 0 4px; } }
   @media (max-width: 420px) { .tbl .hs { display: none; } }
+  .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .scard { background: var(--bg2); border: 1px solid var(--faint); border-top: 4px solid var(--acc); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .scard h3 { margin: 0; font-size: 16.5px; line-height: 1.45; }
+  .scard .m { font-size: 12.5px; color: var(--muted); }
+  .scard .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .scard .acts { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: auto; padding-top: 6px; font-size: 13px; }
+  .scard .acts button { font: inherit; font-weight: 700; background: var(--acc); color: #fff; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .scard .acts a { color: var(--acc); font-weight: 700; align-self: center; }
+  .snote { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
   .seriesnote { background: #e1f0ee; border: 1px solid #a9d3cf; border-radius: 12px; padding: 10px 14px; font-size: 14px; margin: 8px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .seriesnote button { font: inherit; font-size: 13px; background: none; border: 0; color: var(--acc); cursor: pointer; text-decoration: underline; padding: 0; margin-left: auto; }
 
@@ -201,7 +210,7 @@
         <span class="k" style="min-width:auto;margin-left:8px"><span class="ja">並び順</span><span class="en">Sort</span></span><select id="fSort"></select></div>
     </div>
     </details>
-    <div class="bar"><span id="count"></span><span class="vt" role="group" aria-label="View"><button data-view="cards">▦ <span class="ja">カード</span><span class="en">Cards</span></button><button data-view="table">☰ <span class="ja">一覧表</span><span class="en">Table</span></button></span><button class="reset" id="reset"><span class="ja">条件をクリア</span><span class="en">Clear filters</span></button></div>
+    <div class="bar"><span id="count"></span><span class="vt" role="group" aria-label="View"><button data-view="cards">▦ <span class="ja">カード</span><span class="en">Cards</span></button><button data-view="table">☰ <span class="ja">一覧表</span><span class="en">Table</span></button><button data-view="series">📚 <span class="ja">シリーズ</span><span class="en">Series</span></button></span><button class="reset" id="reset"><span class="ja">条件をクリア</span><span class="en">Clear filters</span></button></div>
     <div id="seriesNote"></div>
     <div id="results"></div>
     <button class="more" id="more" hidden></button>
@@ -257,7 +266,7 @@ if (qs.get('lang') === 'en' || qs.get('lang') === 'ja') lang = qs.get('lang');
 
 let DATA = [], BY = {}, UPDATED = '';
 const st = { q: qs.get('q') || '', alang: null, themes: new Set(), levels: new Set(), kinds: new Set(), series: '', sort: 'new', shown: 30, todayOffset: 0, view: 'cards' };
-try { const v = localStorage.getItem('cwm-articles-view'); if (v === 'table' || v === 'cards') st.view = v; } catch (e) {}
+try { const v = localStorage.getItem('cwm-articles-view'); if (v === 'table' || v === 'cards' || v === 'series') st.view = v; } catch (e) {}
 
 function norm(s) { return (s || '').toLowerCase().normalize('NFKC'); }
 function hl(text) {
@@ -271,13 +280,13 @@ function seriesName(s) { return s ? (lang === 'ja' ? s.ja : s.en) : ''; }
 // 表示言語に合わせた版（英語版があれば英語版、日本語版があれば日本語版）
 function inLang(a, l) { if (a.lang === l) return a; const p = a.pair && BY[a.pair]; return p && p.lang === l ? p : null; }
 
-function matches(a) {
+function matches(a, ignoreSeries) {
   const al = st.alang || lang;
   if (al !== 'all' && a.lang !== al) return false;
   if (st.themes.size && !a.themes.some(t => st.themes.has(t))) return false;
   if (st.levels.size && !st.levels.has(a.level)) return false;
   if (st.kinds.size && !st.kinds.has(a.kind)) return false;
-  if (st.series && (!a.series || a.series.ja !== st.series)) return false;
+  if (!ignoreSeries && st.series && (!a.series || a.series.ja !== st.series)) return false;
   const words = norm(st.q).split(/\s+/).filter(Boolean);
   if (words.length) {
     const hay = norm([a.title, a.excerpt, a.series ? a.series.ja + ' ' + a.series.en : ''].join(' '));
@@ -313,7 +322,7 @@ function renderFilters() {
   chips('fTheme', lang === 'ja' ? 'テーマ' : 'Theme', Object.keys(T.theme).map(v => [v, L(T.theme[v]), cnt(a => a.themes.includes(v))]), v => st.themes.has(v));
   chips('fLevel', lang === 'ja' ? '難しさ' : 'Depth', [1, 2, 3].map(v => [v, L(T.level[v]), cnt(a => a.level === v)]), v => st.levels.has(v));
   chips('fKind', lang === 'ja' ? '種類' : 'Type', Object.keys(T.kind).map(v => [v, L(T.kind[v]), cnt(a => a.kind === v)]), v => st.kinds.has(v));
-  const ser = {}; pool.forEach(a => { if (a.series) { const k = a.series.ja; ser[k] = ser[k] || { s: a.series, n: 0, d: a.date }; ser[k].n++; if (a.date > ser[k].d) ser[k].d = a.date; } });
+  const ser = {}; DATA.filter(a => matches(a, true)).forEach(a => { if (a.series) { const k = a.series.ja; ser[k] = ser[k] || { s: a.series, n: 0, d: a.date }; ser[k].n++; if (a.date > ser[k].d) ser[k].d = a.date; } });
   const list = Object.values(ser).sort((x, y) => y.d.localeCompare(x.d));
   $('fSeries').innerHTML = `<option value="">${lang === 'ja' ? 'すべて' : 'All'}</option>` + list.map(o => `<option value="${esc(o.s.ja)}"${o.s.ja === st.series ? ' selected' : ''}>${esc(seriesName(o.s))}（${o.n}）</option>`).join('');
   $('fSort').innerHTML = [['new', '新しい順', 'Newest first'], ['old', '古い順', 'Oldest first'], ['lvl', 'やさしい順', 'Easiest first']].map(([v, j, e]) => `<option value="${v}"${v === st.sort ? ' selected' : ''}>${lang === 'ja' ? j : e}</option>`).join('');
@@ -337,7 +346,7 @@ function tableHTML(rows) {
 }
 
 function renderList() {
-  let r = DATA.filter(matches);
+  let r = DATA.filter(a => matches(a));
   // シリーズを選んだときは、古い順（第1回から）に並べる
   const asc = st.sort === 'old' || (st.series && st.sort === 'new' && !st.q);
   const byDate = (x, y) => asc ? x.date.localeCompare(y.date) || (x.kind === 'guide' ? -1 : 0) - (y.kind === 'guide' ? -1 : 0) || x.title.localeCompare(y.title) : y.date.localeCompare(x.date) || y.title.localeCompare(x.title);
@@ -345,12 +354,43 @@ function renderList() {
   $('count').textContent = lang === 'ja' ? `${r.length} 件` : `${r.length} article${r.length === 1 ? '' : 's'}`;
   document.querySelectorAll('.vt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === st.view));
   $('seriesNote').innerHTML = st.series ? `<div class="seriesnote"><span>${lang === 'ja' ? 'シリーズ' : 'Series'}：<b>${esc(seriesName(DATA.find(a => a.series && a.series.ja === st.series).series))}</b>${asc && st.sort !== 'old' ? (lang === 'ja' ? '（第1回から順に表示）' : ' (shown from the first part)') : ''}</span><button data-clear-series>${lang === 'ja' ? 'シリーズの絞り込みを外す' : 'Show all series'}</button></div>` : '';
+  if (st.view === 'series') { renderSeries(); return; }
   const step = st.view === 'table' ? 100 : 30, limit = Math.max(st.shown, step);
   if (!r.length) $('results').innerHTML = `<div class="empty">${lang === 'ja' ? '条件に合う記事がありません。条件を減らしてみてください。' : 'No articles match. Try removing a filter.'}</div>`;
   else $('results').innerHTML = st.view === 'table' ? tableHTML(r.slice(0, limit)) : `<ul class="list">${r.slice(0, limit).map(itemHTML).join('')}</ul>`;
   const rest = r.length - limit;
   $('more').hidden = rest <= 0;
   $('more').textContent = lang === 'ja' ? `もっと見る（残り ${rest} 件）` : `Show more (${rest} left)`;
+}
+
+// シリーズ表示：いまの条件（テーマ・難しさ・種類・言語・キーワード）に合う記事を含むシリーズを並べる
+function renderSeries() {
+  const al = st.alang || lang, ja = lang === 'ja';
+  const hit = DATA.filter(a => a.series && matches(a, true));
+  const G = {};
+  hit.forEach(a => { const k = a.series.ja; (G[k] = G[k] || { s: a.series, hit: [] }).hit.push(a); });
+  const groups = Object.values(G).map(g => {
+    const all = DATA.filter(a => a.series && a.series.ja === g.s.ja && (al === 'all' || a.lang === al)).sort((x, y) => x.date.localeCompare(y.date) || (x.kind === 'guide' ? -1 : 0) - (y.kind === 'guide' ? -1 : 0) || x.title.localeCompare(y.title));
+    const tc = {}; all.forEach(a => a.themes.forEach(t => (tc[t] = (tc[t] || 0) + 1)));
+    const themes = Object.keys(tc).sort((x, y) => tc[y] - tc[x]).slice(0, 3);
+    const lv = [...new Set(all.map(a => a.level))].sort();
+    const guide = all.find(a => a.kind === 'guide'), first = all.find(a => a.kind !== 'guide') || all[0];
+    return { ...g, all, themes, lv, guide, first, from: all[0].date, to: all[all.length - 1].date };
+  }).sort((x, y) => y.to.localeCompare(x.to));
+  $('count').textContent = ja ? `${groups.length} シリーズ（${hit.length} 件）` : `${groups.length} series (${hit.length} articles)`;
+  document.querySelectorAll('.vt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === st.view));
+  $('seriesNote').innerHTML = '';
+  $('more').hidden = true;
+  const ym = d => ja ? d.slice(0, 7).replace('-', '年') + '月' : new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+  const filtered = st.q || st.themes.size || st.levels.size || st.kinds.size;
+  $('results').innerHTML = !groups.length
+    ? `<div class="empty">${ja ? '条件に合うシリーズがありません。' : 'No series match.'}</div>`
+    : `<div class="sgrid">${groups.map(g => `<div class="scard">
+        <h3>${esc(seriesName(g.s))}</h3>
+        <span class="m">${g.all.length} ${ja ? '本' : g.all.length === 1 ? 'article' : 'articles'}${filtered && g.hit.length !== g.all.length ? (ja ? `（うち条件に合う ${g.hit.length} 本）` : ` (${g.hit.length} match)`) : ''} · ${ym(g.from)}${g.from.slice(0, 7) !== g.to.slice(0, 7) ? '〜' + ym(g.to) : ''}</span>
+        <span class="tags">${g.lv.map(l => `<span class="tag l${l}">${L(T.level[l])}</span>`).join('')}${g.themes.map(t => `<span class="tag">${L(T.theme[t])}</span>`).join('')}</span>
+        <span class="acts"><button data-series-open="${esc(g.s.ja)}">${ja ? '記事を順に見る' : 'See the articles'}</button>${g.guide ? `<a href="${g.guide.url}" rel="noopener">${ja ? '目次・案内' : 'Guide'} ↗</a>` : ''}<a href="${g.first.url}" rel="noopener">${ja ? '第1回を読む' : 'Read part 1'} ↗</a></span>
+      </div>`).join('')}</div><p class="snote">${ja ? 'シリーズに入っていない単独の記事は、「カード」「一覧表」で見られます。テーマなどの条件を選ぶと、それに合う記事を含むシリーズだけが表示されます。' : 'Stand-alone articles are listed under Cards and Table. Choosing a theme or other filter shows only the series that contain matching articles.'}</p>`;
 }
 
 function localDay() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; }
@@ -405,6 +445,8 @@ document.addEventListener('click', e => {
     else { const set = f === 'fTheme' ? st.themes : f === 'fLevel' ? st.levels : st.kinds; const key = f === 'fLevel' ? +v : v; set.has(key) ? set.delete(key) : set.add(key); }
     st.shown = 30; renderFilters(); renderList(); return;
   }
+  const so = e.target.closest('button[data-series-open]');
+  if (so) { st.series = so.dataset.seriesOpen; st.view = (() => { try { const v = localStorage.getItem('cwm-articles-list'); return v === 'table' ? 'table' : 'cards'; } catch (e) { return 'cards'; } })(); st.shown = 100; renderFilters(); renderList(); $('find').scrollIntoView({ behavior: 'smooth' }); return; }
   const sb = e.target.closest('button[data-series]');
   if (sb) { st.series = sb.dataset.series; st.shown = 100; renderFilters(); renderList(); $('find').scrollIntoView({ behavior: 'smooth' }); return; }
   if (e.target.closest('[data-clear-series]')) { st.series = ''; st.shown = 30; renderFilters(); renderList(); return; }
@@ -419,13 +461,13 @@ document.addEventListener('click', e => {
     return;
   }
   const vb = e.target.closest('.vt button');
-  if (vb) { st.view = vb.dataset.view; try { localStorage.setItem('cwm-articles-view', st.view); } catch (e) {} renderList(); return; }
+  if (vb) { st.view = vb.dataset.view; try { localStorage.setItem('cwm-articles-view', st.view); if (st.view !== 'series') localStorage.setItem('cwm-articles-list', st.view); } catch (e) {} if (st.view === 'series') st.series = ''; renderFilters(); renderList(); return; }
   const sh = e.target.closest('th button[data-sort]');
   if (sh) { st.sort = sh.dataset.sort; renderFilters(); renderList(); return; }
   if (e.target.closest('#reset')) { st.q = ''; $('q').value = ''; st.alang = null; st.themes.clear(); st.levels.clear(); st.kinds.clear(); st.series = ''; st.sort = 'new'; st.shown = 30; renderFilters(); renderList(); }
 });
 $('q').addEventListener('input', e => { st.q = e.target.value; st.shown = 30; renderList(); });
-$('fSeries').addEventListener('change', e => { st.series = e.target.value; st.shown = st.series ? 100 : 30; renderList(); });
+$('fSeries').addEventListener('change', e => { st.series = e.target.value; if (st.series && st.view === 'series') { try { st.view = localStorage.getItem('cwm-articles-list') === 'table' ? 'table' : 'cards'; } catch (_) { st.view = 'cards'; } } st.shown = st.series ? 100 : 30; renderList(); });
 $('fSort').addEventListener('change', e => { st.sort = e.target.value; renderList(); });
 
 $('q').value = st.q;

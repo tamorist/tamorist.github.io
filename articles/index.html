@@ -349,8 +349,9 @@ function renderList() {
   let r = DATA.filter(a => matches(a));
   // シリーズを選んだときは、古い順（第1回から）に並べる
   const asc = st.sort === 'old' || (st.series && st.sort === 'new' && !st.q);
-  const byDate = (x, y) => asc ? x.date.localeCompare(y.date) || (x.kind === 'guide' ? -1 : 0) - (y.kind === 'guide' ? -1 : 0) || x.title.localeCompare(y.title) : y.date.localeCompare(x.date) || y.title.localeCompare(x.title);
-  r.sort(st.sort === 'lvl' ? (x, y) => x.level - y.level || y.date.localeCompare(x.date) : byDate);
+  // o = reading order from update.py (day, then part number with Top first, then publish time)
+  const byDate = (x, y) => asc ? x.o - y.o : y.o - x.o;
+  r.sort(st.sort === 'lvl' ? (x, y) => x.level - y.level || y.o - x.o : byDate);
   $('count').textContent = lang === 'ja' ? `${r.length} 件` : `${r.length} article${r.length === 1 ? '' : 's'}`;
   document.querySelectorAll('.vt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === st.view));
   $('seriesNote').innerHTML = st.series ? `<div class="seriesnote"><span>${lang === 'ja' ? 'シリーズ' : 'Series'}：<b>${esc(seriesName(DATA.find(a => a.series && a.series.ja === st.series).series))}</b>${asc && st.sort !== 'old' ? (lang === 'ja' ? '（第1回から順に表示）' : ' (shown from the first part)') : ''}</span><button data-clear-series>${lang === 'ja' ? 'シリーズの絞り込みを外す' : 'Show all series'}</button></div>` : '';
@@ -370,7 +371,7 @@ function renderSeries() {
   const G = {};
   hit.forEach(a => { const k = a.series.ja; (G[k] = G[k] || { s: a.series, hit: [] }).hit.push(a); });
   const groups = Object.values(G).map(g => {
-    const all = DATA.filter(a => a.series && a.series.ja === g.s.ja && (al === 'all' || a.lang === al)).sort((x, y) => x.date.localeCompare(y.date) || (x.kind === 'guide' ? -1 : 0) - (y.kind === 'guide' ? -1 : 0) || x.title.localeCompare(y.title));
+    const all = DATA.filter(a => a.series && a.series.ja === g.s.ja && (al === 'all' || a.lang === al)).sort((x, y) => x.o - y.o);
     const tc = {}; all.forEach(a => a.themes.forEach(t => (tc[t] = (tc[t] || 0) + 1)));
     const themes = Object.keys(tc).sort((x, y) => tc[y] - tc[x]).slice(0, 3);
     const lv = [...new Set(all.map(a => a.level))].sort();

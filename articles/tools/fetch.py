@@ -2,7 +2,7 @@
 
 Usage: python3 fetch.py OUTDIR
 Writes OUTDIR/note_raw.json and OUTDIR/substack_raw.json (title, url, date,
-excerpt, hashtags, word count). These are inputs to update.py; they are not
+publish time, excerpt, hashtags, word count). These are inputs to update.py; they are not
 served on the site.
 """
 import json, sys, time, re, urllib.request, urllib.parse
@@ -13,6 +13,11 @@ def get(url):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
+
+def utc(stamp):
+    """Publish time as UTC 'YYYY-MM-DDTHH:MM:SS', for ordering posts made on the same day."""
+    from datetime import datetime, timezone
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
 
 def strip(html):
     t = re.sub(r"<[^>]+>", " ", html or "")
@@ -25,7 +30,7 @@ def fetch_note():
         for c in d["contents"]:
             out.append({
                 "src": "note", "lang": "ja", "id": c["key"], "title": c["name"],
-                "url": c["noteUrl"], "date": c["publishAt"][:10],
+                "url": c["noteUrl"], "date": c["publishAt"][:10], "ts": utc(c["publishAt"]),
                 "excerpt": strip(c.get("body") or c.get("description") or "")[:400],
                 "tags": [h["hashtag"]["name"].lstrip("#") for h in (c.get("hashtags") or [])],
                 "pinned": bool(c.get("isPinned")),
@@ -48,7 +53,7 @@ def fetch_substack():
                 continue
             out.append({
                 "src": "substack", "lang": "en", "id": p["slug"], "title": p["title"],
-                "url": p["canonical_url"], "date": p["post_date"][:10],
+                "url": p["canonical_url"], "date": p["post_date"][:10], "ts": utc(p["post_date"]),
                 "excerpt": (p.get("subtitle") or p.get("description") or p.get("truncated_body_text") or "")[:400],
                 "tags": [t.get("name") for t in (p.get("postTags") or [])],
                 "words": p.get("wordcount"),

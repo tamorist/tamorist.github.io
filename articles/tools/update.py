@@ -150,6 +150,26 @@ START_HERE = [
 ]
 
 
+PART_WORDS = {"前編": 1, "中編": 2, "後編": 3, "番外編": 4}
+
+
+def part_of(e):
+    """Place of a post within its series, read from the title: Top/guide = 0, (1) = 1, (4-2) = 4.02,
+    前編/中編/後編/番外編 = 1/2/3/4, Part 2 = 2. Unnumbered posts get 50 (then ordered by publish time)."""
+    t = e["title"]
+    if re.search(r"[（(【\[][^）)】\]]*Top[）)】\]]", t) or e["kind"] == "guide":
+        return 0
+    if not e["series"]:
+        return 50
+    for w, n in PART_WORDS.items():
+        if w in t:
+            return n
+    m = re.search(r"Part (\d+)", t) or re.search(r"[（(【\[](?:[^）)】\]]*?\s)?(\d+)(?:-(\d+))?[）)】\]]", t)
+    if m:
+        return int(m.group(1)) + (int(m.group(2)) / 100 if m.lastindex and m.lastindex >= 2 and m.group(2) else 0)
+    return 50
+
+
 def classify(a):
     t = a["title"]
     series = None
@@ -217,7 +237,7 @@ def main(raw):
             e["pair"] = pair_of[a["id"]]
         if a["id"] in START_HERE:
             e["start"] = START_HERE.index(a["id"]) + 1
-        e.update(overrides.get(a["id"], {}))
+        e.update({k: v for k, v in overrides.get(a["id"], {}).items() if k != "part"})
         out.append(e)
     # an English post with a Japanese original takes the original's classification
     by_id = {e["id"]: e for e in out}
@@ -227,7 +247,17 @@ def main(raw):
             for k in ("series", "themes", "level", "kind"):
                 e[k] = ja[k]
             e.update({k: v for k, v in overrides.get(e["id"], {}).items() if k in ("series", "themes", "level", "kind")})
-    out.sort(key=lambda e: e["date"], reverse=True)
+    # reading order: by day; within a day by part number (Top first), then publish time.
+    # "o" is the rank in that order, so the page can sort without re-deriving it.
+    ts = {a["id"]: a.get("ts", a["date"]) for a in note + sub}
+    for e in out:
+        e["_p"] = overrides.get(e["id"], {}).get("part", part_of(e))
+        e.pop("part", None)
+    out.sort(key=lambda e: (e["date"], e["_p"], ts[e["id"]], e["title"]))
+    for i, e in enumerate(out):
+        e["o"] = i
+        del e["_p"]
+    out.reverse()
     dest = os.path.join(HERE, "..", "data.json")
     json.dump({"updated": max(e["date"] for e in out), "articles": out}, open(dest, "w"), ensure_ascii=False, indent=0)
     from collections import Counter

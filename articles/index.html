@@ -83,6 +83,25 @@
   select { font: inherit; font-size: 13px; border: 1px solid var(--faint); background: var(--bg2); border-radius: 8px; padding: 4px 8px; color: var(--ink); max-width: 100%; }
   .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 18px 0 8px; font-size: 13.5px; color: var(--muted); }
   .bar button.reset { font: inherit; font-size: 13px; background: none; border: 0; color: var(--acc); cursor: pointer; text-decoration: underline; padding: 0; }
+  .vt { display: inline-flex; border: 1px solid var(--faint); border-radius: 8px; overflow: hidden; margin-left: auto; }
+  .vt button { font: inherit; font-size: 12.5px; background: var(--bg2); color: var(--muted); border: 0; padding: 4px 10px; cursor: pointer; }
+  .vt button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--bg2); border: 1px solid var(--faint); }
+  .tbl th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 700; background: var(--bg3); padding: 7px 8px; white-space: nowrap; position: sticky; top: 52px; z-index: 1; }
+  .tbl th button { font: inherit; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
+  .tbl th button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; }
+  .tbl td { padding: 6px 8px; border-top: 1px solid #ece6da; vertical-align: top; line-height: 1.5; }
+  .tbl tr:hover td { background: #fbf7ee; }
+  .tbl td.d { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+  .tbl td.ti a { font-weight: 600; text-decoration: none; }
+  .tbl td.ti a:hover { text-decoration: underline; }
+  .tbl td.ti .sub { display: block; font-size: 11.5px; color: var(--muted); }
+  .tbl td.ti .sub button { font: inherit; background: none; border: 0; padding: 0; color: var(--acc); cursor: pointer; }
+  .tbl td.ti .sub a { color: var(--acc); font-weight: 500; }
+  .tbl td.c { white-space: nowrap; }
+  .tbl .src { font-weight: 800; font-size: 11.5px; } .tbl .src.note { color: #2a9d79; } .tbl .src.substack { color: #d0571b; }
+  @media (max-width: 640px) { .tbl .hk { display: none; } .tbl td, .tbl th { padding: 5px 5px; } .tbl { font-size: 13px; } .tbl td.d { font-size: 11px; } .tbl .th-t { display: none; } .tbl .tag { font-size: 10.5px; padding: 0 4px; } }
+  @media (max-width: 420px) { .tbl .hs { display: none; } }
   .seriesnote { background: #e1f0ee; border: 1px solid #a9d3cf; border-radius: 12px; padding: 10px 14px; font-size: 14px; margin: 8px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .seriesnote button { font: inherit; font-size: 13px; background: none; border: 0; color: var(--acc); cursor: pointer; text-decoration: underline; padding: 0; margin-left: auto; }
 
@@ -156,9 +175,9 @@
         <span class="k" style="min-width:auto;margin-left:8px"><span class="ja">並び順</span><span class="en">Sort</span></span><select id="fSort"></select></div>
     </div>
     </details>
-    <div class="bar"><span id="count"></span><button class="reset" id="reset"><span class="ja">条件をクリア</span><span class="en">Clear filters</span></button></div>
+    <div class="bar"><span id="count"></span><span class="vt" role="group" aria-label="View"><button data-view="cards">▦ <span class="ja">カード</span><span class="en">Cards</span></button><button data-view="table">☰ <span class="ja">一覧表</span><span class="en">Table</span></button></span><button class="reset" id="reset"><span class="ja">条件をクリア</span><span class="en">Clear filters</span></button></div>
     <div id="seriesNote"></div>
-    <ul class="list" id="list"></ul>
+    <div id="results"></div>
     <button class="more" id="more" hidden></button>
     <p class="note"><span class="ja">分類（テーマ・難しさ・種類）は、タイトルをもとに付けた目安です。英語版がある記事は、日本語の元記事と同じ分類にしています。最終更新：</span><span class="en">Themes, depth and type are rough guides based on each title. English posts translated from Japanese share the original’s labels. Last updated: </span><span id="upd"></span></p>
   </div>
@@ -211,7 +230,8 @@ const qs = new URLSearchParams(location.search);
 if (qs.get('lang') === 'en' || qs.get('lang') === 'ja') lang = qs.get('lang');
 
 let DATA = [], BY = {}, UPDATED = '';
-const st = { q: qs.get('q') || '', alang: null, themes: new Set(), levels: new Set(), kinds: new Set(), series: '', sort: 'new', shown: 30, todayOffset: 0 };
+const st = { q: qs.get('q') || '', alang: null, themes: new Set(), levels: new Set(), kinds: new Set(), series: '', sort: 'new', shown: 30, todayOffset: 0, view: 'cards' };
+try { const v = localStorage.getItem('cwm-articles-view'); if (v === 'table' || v === 'cards') st.view = v; } catch (e) {}
 
 function norm(s) { return (s || '').toLowerCase().normalize('NFKC'); }
 function hl(text) {
@@ -270,21 +290,39 @@ function renderFilters() {
   const ser = {}; pool.forEach(a => { if (a.series) { const k = a.series.ja; ser[k] = ser[k] || { s: a.series, n: 0, d: a.date }; ser[k].n++; if (a.date > ser[k].d) ser[k].d = a.date; } });
   const list = Object.values(ser).sort((x, y) => y.d.localeCompare(x.d));
   $('fSeries').innerHTML = `<option value="">${lang === 'ja' ? 'すべて' : 'All'}</option>` + list.map(o => `<option value="${esc(o.s.ja)}"${o.s.ja === st.series ? ' selected' : ''}>${esc(seriesName(o.s))}（${o.n}）</option>`).join('');
-  $('fSort').innerHTML = [['new', '新しい順', 'Newest first'], ['old', '古い順', 'Oldest first']].map(([v, j, e]) => `<option value="${v}"${v === st.sort ? ' selected' : ''}>${lang === 'ja' ? j : e}</option>`).join('');
+  $('fSort').innerHTML = [['new', '新しい順', 'Newest first'], ['old', '古い順', 'Oldest first'], ['lvl', 'やさしい順', 'Easiest first']].map(([v, j, e]) => `<option value="${v}"${v === st.sort ? ' selected' : ''}>${lang === 'ja' ? j : e}</option>`).join('');
   const nf = st.themes.size + st.levels.size + st.kinds.size + (st.series ? 1 : 0) + (st.alang ? 1 : 0);
   $('fcount').textContent = nf ? (lang === 'ja' ? `（${nf} 件の条件）` : `(${nf} active)`) : '';
   $('q').placeholder = lang === 'ja' ? 'キーワードで検索（例：AMOC、脱成長、民主主義）' : 'Search (e.g. AMOC, degrowth, democracy)';
+}
+
+function tableHTML(rows) {
+  const ja = lang === 'ja';
+  const th = (k, label, cls = '') => `<th class="${cls}"><button data-sort="${k}" aria-pressed="${st.sort === k || (k === 'new' && st.sort === 'old')}">${label}${k === 'new' ? (st.sort === 'old' ? ' ↑' : st.sort === 'new' ? ' ↓' : '') : ''}</button></th>`;
+  const d = x => innerWidth < 420 ? x.slice(2).replace(/-/g, '/') : x.replace(/-/g, '/');
+  return `<table class="tbl"><thead><tr>${th(st.sort === 'new' ? 'old' : 'new', ja ? '日付' : 'Date')}<th>${ja ? 'タイトル' : 'Title'}</th>${th('lvl', ja ? '難しさ' : 'Depth', '')}<th class="hk">${ja ? '種類' : 'Type'}</th><th class="hs">${ja ? '媒体' : 'Where'}</th></tr></thead><tbody>` +
+    rows.map(a => {
+      const p = a.pair && BY[a.pair];
+      const ser = a.series ? `<button data-series="${esc(a.series.ja)}">${esc(seriesName(a.series))}</button>` : '';
+      const thm = `<span class="th-t">${ser ? ' · ' : ''}${a.themes.map(t => L(T.theme[t])).join('・')}</span>`;
+      const sub = ser + thm + (p ? ` · <a href="${p.url}" rel="noopener">${p.lang === 'ja' ? '日本語版' : 'EN'} ↗</a>` : '');
+      return `<tr><td class="d">${d(a.date)}</td><td class="ti"><a href="${a.url}" rel="noopener">${hl(a.title)}</a><span class="sub">${sub}</span></td><td class="c"><span class="tag l${a.level}">${L(T.level[a.level])}</span></td><td class="c hk">${L(T.kind[a.kind])}</td><td class="c hs"><span class="src ${a.src}">${a.src === 'note' ? 'note' : 'Substack'}</span></td></tr>`;
+    }).join('') + '</tbody></table>';
 }
 
 function renderList() {
   let r = DATA.filter(matches);
   // シリーズを選んだときは、古い順（第1回から）に並べる
   const asc = st.sort === 'old' || (st.series && st.sort === 'new' && !st.q);
-  r.sort((x, y) => asc ? x.date.localeCompare(y.date) || (x.kind === 'guide' ? -1 : 0) - (y.kind === 'guide' ? -1 : 0) || x.title.localeCompare(y.title) : y.date.localeCompare(x.date) || y.title.localeCompare(x.title));
+  const byDate = (x, y) => asc ? x.date.localeCompare(y.date) || (x.kind === 'guide' ? -1 : 0) - (y.kind === 'guide' ? -1 : 0) || x.title.localeCompare(y.title) : y.date.localeCompare(x.date) || y.title.localeCompare(x.title);
+  r.sort(st.sort === 'lvl' ? (x, y) => x.level - y.level || y.date.localeCompare(x.date) : byDate);
   $('count').textContent = lang === 'ja' ? `${r.length} 件` : `${r.length} article${r.length === 1 ? '' : 's'}`;
+  document.querySelectorAll('.vt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === st.view));
   $('seriesNote').innerHTML = st.series ? `<div class="seriesnote"><span>${lang === 'ja' ? 'シリーズ' : 'Series'}：<b>${esc(seriesName(DATA.find(a => a.series && a.series.ja === st.series).series))}</b>${asc && st.sort !== 'old' ? (lang === 'ja' ? '（第1回から順に表示）' : ' (shown from the first part)') : ''}</span><button data-clear-series>${lang === 'ja' ? 'シリーズの絞り込みを外す' : 'Show all series'}</button></div>` : '';
-  $('list').innerHTML = r.length ? r.slice(0, st.shown).map(itemHTML).join('') : `<li class="empty">${lang === 'ja' ? '条件に合う記事がありません。条件を減らしてみてください。' : 'No articles match. Try removing a filter.'}</li>`;
-  const rest = r.length - st.shown;
+  const step = st.view === 'table' ? 100 : 30, limit = Math.max(st.shown, step);
+  if (!r.length) $('results').innerHTML = `<div class="empty">${lang === 'ja' ? '条件に合う記事がありません。条件を減らしてみてください。' : 'No articles match. Try removing a filter.'}</div>`;
+  else $('results').innerHTML = st.view === 'table' ? tableHTML(r.slice(0, limit)) : `<ul class="list">${r.slice(0, limit).map(itemHTML).join('')}</ul>`;
+  const rest = r.length - limit;
   $('more').hidden = rest <= 0;
   $('more').textContent = lang === 'ja' ? `もっと見る（残り ${rest} 件）` : `Show more (${rest} left)`;
 }
@@ -345,7 +383,11 @@ document.addEventListener('click', e => {
   if (sb) { st.series = sb.dataset.series; st.shown = 100; renderFilters(); renderList(); $('find').scrollIntoView({ behavior: 'smooth' }); return; }
   if (e.target.closest('[data-clear-series]')) { st.series = ''; st.shown = 30; renderFilters(); renderList(); return; }
   if (e.target.closest('#another')) { st.todayOffset++; renderToday(); return; }
-  if (e.target.closest('#more')) { st.shown += 30; renderList(); return; }
+  if (e.target.closest('#more')) { st.shown = Math.max(st.shown, st.view === 'table' ? 100 : 30) + (st.view === 'table' ? 100 : 30); renderList(); return; }
+  const vb = e.target.closest('.vt button');
+  if (vb) { st.view = vb.dataset.view; try { localStorage.setItem('cwm-articles-view', st.view); } catch (e) {} renderList(); return; }
+  const sh = e.target.closest('th button[data-sort]');
+  if (sh) { st.sort = sh.dataset.sort; renderFilters(); renderList(); return; }
   if (e.target.closest('#reset')) { st.q = ''; $('q').value = ''; st.alang = null; st.themes.clear(); st.levels.clear(); st.kinds.clear(); st.series = ''; st.sort = 'new'; st.shown = 30; renderFilters(); renderList(); }
 });
 $('q').addEventListener('input', e => { st.q = e.target.value; st.shown = 30; renderList(); });
@@ -359,7 +401,7 @@ fetch('data.json').then(r => r.json()).then(d => {
   DATA = d.articles; UPDATED = d.updated;
   DATA.forEach(a => (BY[a.id] = a));
   render();
-}).catch(() => { $('list').innerHTML = '<li class="empty">Could not load the article list.</li>'; });
+}).catch(() => { $('results').innerHTML = '<div class="empty">Could not load the article list.</div>'; });
 </script>
 </body>
 </html>

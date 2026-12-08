@@ -64,6 +64,9 @@
   .top .wrap { display: flex; align-items: center; gap: 14px; height: 52px; font-size: 13px; }
   .brand { font-weight: 900; text-decoration: none; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
   .brand i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: -4px; }
+  .toplink { margin-left: auto; text-decoration: none; font-weight: 700; font-size: 12.5px; color: #fff; background: #1f6f78; border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+  .toplink:hover { filter: brightness(1.1); }
+  .toplink + .lang { margin-left: 0; }
   .lang { margin-left: auto; display: flex; border: 1px solid var(--faint); border-radius: 8px; overflow: hidden; }
   .lang button { font: inherit; font-size: 12px; background: transparent; color: var(--muted); border: 0; padding: 5px 10px; cursor: pointer; }
   .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
@@ -132,6 +135,7 @@
 <div class="top">
   <div class="wrap">
     <a class="brand" href="#"><span aria-hidden="true"><i style="background:#c75c1a"></i> <i style="background:#d23c2f"></i> <i style="background:#4f9a74"></i></span>ClimateWatchMan</a>
+    <a class="toplink" href="articles/" data-keeplang>🔍 <span class="ja">記事を探す</span><span class="en">Articles</span></a>
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="en">EN</button><button data-lang="ja">日本語</button>
     </div>
@@ -197,6 +201,7 @@
         <p class="eyebrow" style="color:#807d75"><span class="ja">フォロー・記事</span><span class="en">Follow &amp; read</span></p>
         <div class="links">
           <a href="https://x.com/ttmori">X<span>@ttmori</span></a>
+          <a href="articles/" data-keeplang>🔍 Articles<span class="ja">全記事を探す</span><span class="en">search all posts</span></a>
           <a href="https://note.com/ttmori">note<span class="ja">日本語の記事</span><span class="en">Japanese articles</span></a>
           <a href="https://substack.com/@ttmori">Substack<span class="ja">英語の記事</span><span class="en">English articles</span></a>
           <a href="https://github.com/tamorist">GitHub<span>tamorist</span></a>
@@ -320,6 +325,7 @@ function setLang(l) {
   try { localStorage.setItem('cwm-lang', l); } catch (e) {}
   if (window.cwmGuideApply) window.cwmGuideApply();
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  document.querySelectorAll('a[data-keeplang]').forEach(a => a.setAttribute('href', 'articles/' + (l === 'ja' ? '?lang=ja' : '')));
   document.title = l === 'ja' ? 'ClimateWatchMan — 気候危機を理解し、止めるためのサイト集' : 'ClimateWatchMan — sites for understanding and stopping the climate crisis';
   render();
 }

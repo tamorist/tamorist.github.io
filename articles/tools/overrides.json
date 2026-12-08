@@ -1,0 +1,42 @@
+{
+ "n179cb9301949": {
+  "kind": "article",
+  "themes": [
+   "democracy",
+   "society"
+  ],
+  "level": 2
+ },
+ "n19c5fef75760": {
+  "kind": "article",
+  "level": 1
+ },
+ "n13062fa831dc": {
+  "themes": [
+   "science",
+   "society"
+  ]
+ },
+ "n74c998c7c110": {
+  "kind": "guide",
+  "level": 1
+ },
+ "nd6f8d58bf2e9": {
+  "kind": "guide",
+  "level": 1
+ },
+ "n772fb415e6b9": {
+  "kind": "guide",
+  "level": 1
+ },
+ "n452a8f54e241": {
+  "themes": [
+   "science",
+   "society"
+  ]
+ },
+ "climate-issue-discussion-with-ai": {
+  "kind": "guide",
+  "level": 1
+ }
+}

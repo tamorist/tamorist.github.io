@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en" class="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find an article — ClimateWatchMan</title>
+<meta name="author" content="Tatsuya Mori (@ttmori)">
+<meta name="description" content="Search all ClimateWatchMan articles on note (Japanese) and Substack (English) by theme, depth and series. 気候危機についての note・Substack の全記事を、テーマ・難しさ・シリーズで探せます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Find an article — ClimateWatchMan">
+<meta property="og:description" content="All articles on note (Japanese) and Substack (English), searchable by theme, depth and series, with a pick of the day.">
+<meta property="og:site_name" content="ClimateWatchMan">
+<meta property="og:url" content="https://tamorist.github.io/articles/">
+<meta property="og:image" content="https://tamorist.github.io/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ttmori">
+<link rel="canonical" href="https://tamorist.github.io/articles/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23141614'/%3E%3Ccircle cx='10' cy='16' r='3.4' fill='%23e0634c'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23e5483b'/%3E%3Ccircle cx='22' cy='16' r='3.4' fill='%234f9a74'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f6f2ea; --bg2: #fffdf8; --bg3: #ece6da; --ink: #1d1f1c; --muted: #6b6a63; --faint: #d9d2c4; --dark: #141614; --acc: #1f6f78; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.7; font-size: 16px;
+    font-family: Inter, "Noto Sans JP", -apple-system, "Hiragino Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+  html.ja body { font-family: "Noto Sans JP", -apple-system, "Hiragino Sans", sans-serif; }
+  html.ja .en, html.en .ja { display: none !important; }
+  .serif { font-family: "Noto Serif JP", Georgia, serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+  a { color: inherit; }
+  .eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; font-weight: 700; }
+
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(246,242,234,.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--faint); }
+  .top .wrap { display: flex; align-items: center; gap: 14px; height: 52px; font-size: 13px; }
+  .brand { font-weight: 900; text-decoration: none; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+  .brand i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: -4px; }
+  .lang { margin-left: auto; display: flex; border: 1px solid var(--faint); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+  .lang button { font: inherit; font-size: 12px; background: transparent; color: var(--muted); border: 0; padding: 5px 10px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
+
+  .hero { background: var(--dark); color: #efece4; padding: 56px 0 44px; }
+  .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.35; font-weight: 900; margin: 0 0 14px; }
+  .hero p { color: #bdbab1; max-width: 680px; font-size: 15.5px; margin: 0; }
+  .hero .stat { margin-top: 14px; font-size: 13px; color: #9d9a91; }
+
+  section { padding: 34px 0 10px; }
+  h2 { font-size: 20px; margin: 0 0 12px; font-weight: 900; }
+
+  /* 今日の1本 */
+  .today { background: var(--bg2); border: 1px solid var(--faint); border-left: 5px solid #c75c1a; border-radius: 0 16px 16px 0; padding: 18px 20px; }
+  .today .lbl { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #a04a14; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .today .lbl .dt { color: var(--muted); font-weight: 500; letter-spacing: 0; }
+  .today .lbl button { margin-left: auto; font: inherit; font-size: 12.5px; font-weight: 700; border: 1px solid var(--faint); background: var(--bg); border-radius: 999px; padding: 3px 12px; cursor: pointer; color: var(--ink); letter-spacing: 0; }
+  .today a.t { display: block; font-size: 19px; font-weight: 800; line-height: 1.5; margin: 6px 0; text-decoration: none; }
+  .today a.t:hover { text-decoration: underline; }
+  .today p { margin: 0; font-size: 14px; color: #3c3e39; }
+
+  /* はじめての方へ */
+  .start { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .start a { display: block; text-decoration: none; background: var(--bg2); border: 1px solid var(--faint); border-top: 4px solid var(--acc); border-radius: 14px; padding: 14px 16px; }
+  .start a:hover { border-color: var(--acc); }
+  .start small { display: block; font-size: 11.5px; font-weight: 800; color: var(--acc); letter-spacing: .06em; }
+  .start b { display: block; font-size: 15px; line-height: 1.5; margin-top: 2px; }
+
+  /* 検索と絞り込み */
+  .search { position: relative; }
+  .search input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px 12px 40px; border: 1px solid var(--faint); border-radius: 12px; background: #fff; color: var(--ink); }
+  .search input:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
+  .search .ic { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .fbox { margin-top: 10px; }
+  .fbox summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--acc); list-style: none; display: inline-flex; gap: 6px; align-items: center; }
+  .fbox summary::-webkit-details-marker { display: none; }
+  .fbox summary::before { content: "▸"; transition: transform .15s; }
+  .fbox[open] summary::before { transform: rotate(90deg); }
+  .fbox summary #fcount { color: var(--muted); font-weight: 500; }
+  .filters { display: grid; gap: 8px; margin-top: 12px; }
+  .frow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .frow > span.k { font-size: 12px; font-weight: 700; color: var(--muted); min-width: 4.6em; }
+  .chip { font: inherit; font-size: 13px; border: 1px solid var(--faint); background: var(--bg2); color: var(--ink); border-radius: 999px; padding: 3px 11px; cursor: pointer; line-height: 1.6; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 700; }
+  .chip .n { color: var(--muted); font-size: 11.5px; margin-left: 3px; }
+  .chip[aria-pressed="true"] .n { color: #bdbab1; }
+  select { font: inherit; font-size: 13px; border: 1px solid var(--faint); background: var(--bg2); border-radius: 8px; padding: 4px 8px; color: var(--ink); max-width: 100%; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 18px 0 8px; font-size: 13.5px; color: var(--muted); }
+  .bar button.reset { font: inherit; font-size: 13px; background: none; border: 0; color: var(--acc); cursor: pointer; text-decoration: underline; padding: 0; }
+  .seriesnote { background: #e1f0ee; border: 1px solid #a9d3cf; border-radius: 12px; padding: 10px 14px; font-size: 14px; margin: 8px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .seriesnote button { font: inherit; font-size: 13px; background: none; border: 0; color: var(--acc); cursor: pointer; text-decoration: underline; padding: 0; margin-left: auto; }
+
+  /* 記事一覧 */
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .item { background: var(--bg2); border: 1px solid var(--faint); border-radius: 14px; padding: 13px 16px; }
+  .item .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+  .item .src { font-weight: 800; letter-spacing: .04em; }
+  .item .src.note { color: #2a9d79; } .item .src.substack { color: #d0571b; }
+  .tag { display: inline-block; border-radius: 4px; padding: 0 6px; font-size: 11.5px; font-weight: 700; background: var(--bg3); color: #4a4b45; }
+  .tag.l1 { background: #e3efe6; color: #2f6b4f; } .tag.l2 { background: #ece6da; color: #5d5547; } .tag.l3 { background: #f6e1d9; color: #9b3a24; }
+  .tag.k { background: transparent; border: 1px solid var(--faint); font-weight: 500; }
+  .item a.t { display: block; font-weight: 700; font-size: 16px; line-height: 1.5; margin: 4px 0 2px; text-decoration: none; }
+  .item a.t:hover { text-decoration: underline; }
+  .item p.ex { margin: 0; font-size: 13.5px; color: #55564f; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .item .foot { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; font-size: 12.5px; }
+  .item .foot button { font: inherit; font-size: 12.5px; background: none; border: 0; padding: 0; color: var(--acc); cursor: pointer; text-decoration: underline; text-align: left; }
+  .item .foot a { color: var(--acc); }
+  mark { background: #fbe7a1; color: inherit; border-radius: 2px; }
+  .more { display: block; margin: 16px auto 0; font: inherit; font-size: 14px; font-weight: 700; background: var(--bg2); border: 1px solid var(--faint); border-radius: 999px; padding: 8px 20px; cursor: pointer; color: var(--ink); }
+  .empty { padding: 20px; text-align: center; color: var(--muted); }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 26px; }
+  footer { margin-top: 40px; padding: 28px 0 44px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--faint); }
+  @media (max-width: 560px) { .frow > span.k { min-width: 100%; } .top .brand .long { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="../" data-keeplang><span aria-hidden="true"><i style="background:#c75c1a"></i> <i style="background:#d23c2f"></i> <i style="background:#4f9a74"></i></span>ClimateWatchMan</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="ja">日本語</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#807d75"><a href="../" data-keeplang style="text-decoration:none">ClimateWatchMan</a> / <span class="ja">記事</span><span class="en">Articles</span></p>
+    <h1 class="serif"><span class="ja">記事を探す</span><span class="en">Find an article</span></h1>
+    <p><span class="ja">note（日本語）と Substack（英語）に書いてきた記事を、ここからまとめて探せます。テーマ・難しさ・シリーズで絞り込んだり、キーワードで検索したりできます。</span><span class="en">Everything written on note (Japanese) and Substack (English), in one place. Filter by theme, depth and series, or search by keyword.</span></p>
+    <p class="stat" id="stat"></p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="today" id="today"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="ja">はじめての方へ</span><span class="en">New here? Start with these</span></h2>
+    <div class="start" id="start"></div>
+  </div>
+</section>
+
+<section id="find">
+  <div class="wrap">
+    <h2><span class="ja">すべての記事</span><span class="en">All articles</span></h2>
+    <div class="search"><span class="ic" aria-hidden="true">🔍</span><input id="q" type="search" autocomplete="off" aria-label="Search"></div>
+    <details class="fbox" id="fbox" open><summary><span class="ja">絞り込み</span><span class="en">Filters</span><span id="fcount"></span></summary>
+    <div class="filters">
+      <div class="frow" id="fLang"></div>
+      <div class="frow" id="fTheme"></div>
+      <div class="frow" id="fLevel"></div>
+      <div class="frow" id="fKind"></div>
+      <div class="frow"><span class="k"><span class="ja">シリーズ</span><span class="en">Series</span></span><select id="fSeries"></select>
+        <span class="k" style="min-width:auto;margin-left:8px"><span class="ja">並び順</span><span class="en">Sort</span></span><select id="fSort"></select></div>
+    </div>
+    </details>
+    <div class="bar"><span id="count"></span><button class="reset" id="reset"><span class="ja">条件をクリア</span><span class="en">Clear filters</span></button></div>
+    <div id="seriesNote"></div>
+    <ul class="list" id="list"></ul>
+    <button class="more" id="more" hidden></button>
+    <p class="note"><span class="ja">分類（テーマ・難しさ・種類）は、タイトルをもとに付けた目安です。英語版がある記事は、日本語の元記事と同じ分類にしています。最終更新：</span><span class="en">Themes, depth and type are rough guides based on each title. English posts translated from Japanese share the original’s labels. Last updated: </span><span id="upd"></span></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="../" data-keeplang><span class="ja">← ClimateWatchMan（すべてのサイト）</span><span class="en">← ClimateWatchMan (all sites)</span></a> ·
+    <a href="https://note.com/ttmori">note</a> · <a href="https://substack.com/@ttmori">Substack</a> · <a href="https://x.com/ttmori">X</a>
+  </div>
+</footer>
+
+<script>
+const GOATCOUNTER_CODE = 'climatewatchman';
+(function () {
+  if (!GOATCOUNTER_CODE || !/\.github\.io$/.test(location.hostname)) return;
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
+  document.head.appendChild(s);
+})();
+
+const $ = id => document.getElementById(id);
+const T = {
+  theme: {
+    science:   ['気候の科学・現状', 'Climate science'],
+    justice:   ['公正・格差', 'Justice & inequality'],
+    economy:   ['経済・脱成長', 'Economy & degrowth'],
+    democracy: ['民主主義・制度', 'Democracy & institutions'],
+    decarb:    ['脱炭素・エネルギー', 'Decarbonisation'],
+    society:   ['社会・文化・思想', 'Society & culture'],
+    proposal:  ['解決の提案', 'Proposals'],
+  },
+  level: { 1: ['はじめてでも', 'Introductory'], 2: ['ふつう', 'Standard'], 3: ['じっくり', 'In depth'] },
+  kind: {
+    article:  ['記事', 'Articles'],
+    guide:    ['目次・案内', 'Guides & indexes'],
+    doc:      ['提案書・政策文書', 'Policy documents'],
+    dialogue: ['AIとの対話', 'AI dialogues'],
+    video:    ['動画の紹介', 'Video picks'],
+  },
+  langs: { ja: ['日本語（note）', 'Japanese (note)'], en: ['英語（Substack）', 'English (Substack)'], all: ['両方', 'Both'] },
+};
+const L = k => (lang === 'ja' ? k[0] : k[1]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+let lang = 'en';
+try { const s = localStorage.getItem('cwm-lang'); if (s === 'en' || s === 'ja') lang = s; } catch (e) {}
+const qs = new URLSearchParams(location.search);
+if (qs.get('lang') === 'en' || qs.get('lang') === 'ja') lang = qs.get('lang');
+
+let DATA = [], BY = {}, UPDATED = '';
+const st = { q: qs.get('q') || '', alang: null, themes: new Set(), levels: new Set(), kinds: new Set(), series: '', sort: 'new', shown: 30, todayOffset: 0 };
+
+function norm(s) { return (s || '').toLowerCase().normalize('NFKC'); }
+function hl(text) {
+  const t = esc(text); const words = st.q.trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return t;
+  const re = new RegExp('(' + words.map(w => esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+  return t.replace(re, '<mark>$1</mark>');
+}
+function fmtDate(d) { const [y, m, dd] = d.split('-'); return lang === 'ja' ? `${y}年${+m}月${+dd}日` : new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+function seriesName(s) { return s ? (lang === 'ja' ? s.ja : s.en) : ''; }
+// 表示言語に合わせた版（英語版があれば英語版、日本語版があれば日本語版）
+function inLang(a, l) { if (a.lang === l) return a; const p = a.pair && BY[a.pair]; return p && p.lang === l ? p : null; }
+
+function matches(a) {
+  const al = st.alang || lang;
+  if (al !== 'all' && a.lang !== al) return false;
+  if (st.themes.size && !a.themes.some(t => st.themes.has(t))) return false;
+  if (st.levels.size && !st.levels.has(a.level)) return false;
+  if (st.kinds.size && !st.kinds.has(a.kind)) return false;
+  if (st.series && (!a.series || a.series.ja !== st.series)) return false;
+  const words = norm(st.q).split(/\s+/).filter(Boolean);
+  if (words.length) {
+    const hay = norm([a.title, a.excerpt, a.series ? a.series.ja + ' ' + a.series.en : ''].join(' '));
+    if (!words.every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+
+function itemHTML(a) {
+  const p = a.pair && BY[a.pair];
+  const s = a.series ? `<button data-series="${esc(a.series.ja)}">${lang === 'ja' ? 'シリーズ：' : 'Series: '}${esc(seriesName(a.series))}</button>` : '';
+  const pl = p ? `<a href="${p.url}" rel="noopener">${p.lang === 'ja' ? '日本語版（note）' : 'English version (Substack)'} ↗</a>` : '';
+  return `<li class="item">
+    <div class="meta"><span class="src ${a.src}">${a.src === 'note' ? 'note' : 'SUBSTACK'}</span><span>${fmtDate(a.date)}</span>
+      <span class="tag l${a.level}">${L(T.level[a.level])}</span>${a.kind !== 'article' ? `<span class="tag k">${L(T.kind[a.kind])}</span>` : ''}
+      ${a.themes.map(t => `<span class="tag">${L(T.theme[t])}</span>`).join('')}</div>
+    <a class="t" href="${a.url}" rel="noopener">${hl(a.title)}</a>
+    ${a.excerpt ? `<p class="ex">${hl(a.excerpt)}</p>` : ''}
+    ${s || pl ? `<div class="foot">${s}${pl}</div>` : ''}
+  </li>`;
+}
+
+function chips(id, label, entries, set) {
+  $(id).innerHTML = `<span class="k">${label}</span>` + entries.filter(([v, , n]) => n !== 0 || set(v)).map(([v, text, n]) =>
+    `<button class="chip" data-f="${id}" data-v="${v}" aria-pressed="${set(v)}">${text}${n != null ? `<span class="n">${n}</span>` : ''}</button>`).join('');
+}
+
+function renderFilters() {
+  const al = st.alang || lang;
+  const pool = DATA.filter(a => al === 'all' || a.lang === al);
+  const cnt = f => pool.filter(f).length;
+  chips('fLang', lang === 'ja' ? '言語' : 'Language', ['ja', 'en', 'all'].map(v => [v, L(T.langs[v])]), v => v === al);
+  chips('fTheme', lang === 'ja' ? 'テーマ' : 'Theme', Object.keys(T.theme).map(v => [v, L(T.theme[v]), cnt(a => a.themes.includes(v))]), v => st.themes.has(v));
+  chips('fLevel', lang === 'ja' ? '難しさ' : 'Depth', [1, 2, 3].map(v => [v, L(T.level[v]), cnt(a => a.level === v)]), v => st.levels.has(v));
+  chips('fKind', lang === 'ja' ? '種類' : 'Type', Object.keys(T.kind).map(v => [v, L(T.kind[v]), cnt(a => a.kind === v)]), v => st.kinds.has(v));
+  const ser = {}; pool.forEach(a => { if (a.series) { const k = a.series.ja; ser[k] = ser[k] || { s: a.series, n: 0, d: a.date }; ser[k].n++; if (a.date > ser[k].d) ser[k].d = a.date; } });
+  const list = Object.values(ser).sort((x, y) => y.d.localeCompare(x.d));
+  $('fSeries').innerHTML = `<option value="">${lang === 'ja' ? 'すべて' : 'All'}</option>` + list.map(o => `<option value="${esc(o.s.ja)}"${o.s.ja === st.series ? ' selected' : ''}>${esc(seriesName(o.s))}（${o.n}）</option>`).join('');
+  $('fSort').innerHTML = [['new', '新しい順', 'Newest first'], ['old', '古い順', 'Oldest first']].map(([v, j, e]) => `<option value="${v}"${v === st.sort ? ' selected' : ''}>${lang === 'ja' ? j : e}</option>`).join('');
+  const nf = st.themes.size + st.levels.size + st.kinds.size + (st.series ? 1 : 0) + (st.alang ? 1 : 0);
+  $('fcount').textContent = nf ? (lang === 'ja' ? `（${nf} 件の条件）` : `(${nf} active)`) : '';
+  $('q').placeholder = lang === 'ja' ? 'キーワードで検索（例：AMOC、脱成長、民主主義）' : 'Search (e.g. AMOC, degrowth, democracy)';
+}
+
+function renderList() {
+  let r = DATA.filter(matches);
+  // シリーズを選んだときは、古い順（第1回から）に並べる
+  const asc = st.sort === 'old' || (st.series && st.sort === 'new' && !st.q);
+  r.sort((x, y) => asc ? x.date.localeCompare(y.date) || (x.kind === 'guide' ? -1 : 0) - (y.kind === 'guide' ? -1 : 0) || x.title.localeCompare(y.title) : y.date.localeCompare(x.date) || y.title.localeCompare(x.title));
+  $('count').textContent = lang === 'ja' ? `${r.length} 件` : `${r.length} article${r.length === 1 ? '' : 's'}`;
+  $('seriesNote').innerHTML = st.series ? `<div class="seriesnote"><span>${lang === 'ja' ? 'シリーズ' : 'Series'}：<b>${esc(seriesName(DATA.find(a => a.series && a.series.ja === st.series).series))}</b>${asc && st.sort !== 'old' ? (lang === 'ja' ? '（第1回から順に表示）' : ' (shown from the first part)') : ''}</span><button data-clear-series>${lang === 'ja' ? 'シリーズの絞り込みを外す' : 'Show all series'}</button></div>` : '';
+  $('list').innerHTML = r.length ? r.slice(0, st.shown).map(itemHTML).join('') : `<li class="empty">${lang === 'ja' ? '条件に合う記事がありません。条件を減らしてみてください。' : 'No articles match. Try removing a filter.'}</li>`;
+  const rest = r.length - st.shown;
+  $('more').hidden = rest <= 0;
+  $('more').textContent = lang === 'ja' ? `もっと見る（残り ${rest} 件）` : `Show more (${rest} left)`;
+}
+
+function localDay() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; }
+function dayKey(off) { return localDay() + ':' + off; }
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function renderToday() {
+  // 今日の1本：ふつうの記事（目次・提案書・動画を除く）から、日付で決まる1本
+  const pool = DATA.filter(a => a.lang === lang && a.kind === 'article' && a.level <= 2).sort((x, y) => x.id.localeCompare(y.id));
+  if (!pool.length) { $('today').hidden = true; return; }
+  const a = pool[hash(dayKey(st.todayOffset)) % pool.length];
+  const today = localDay();
+  $('today').innerHTML = `<div class="lbl">${st.todayOffset ? (lang === 'ja' ? 'ほかの1本' : 'Another pick') : (lang === 'ja' ? '今日の1本' : 'Pick of the day')}<span class="dt">${fmtDate(today)}</span><button id="another">${lang === 'ja' ? '別の記事を見る ↻' : 'Show another ↻'}</button></div>
+    <a class="t" href="${a.url}" rel="noopener">${esc(a.title)}</a>
+    ${a.excerpt ? `<p>${esc(a.excerpt)}</p>` : ''}
+    <p style="margin-top:6px;font-size:12.5px;color:var(--muted)">${a.src === 'note' ? 'note' : 'Substack'} · ${fmtDate(a.date)}${a.series ? ' · ' + esc(seriesName(a.series)) : ''}</p>`;
+}
+
+function renderStart() {
+  const picks = DATA.filter(a => a.start).sort((x, y) => x.start - y.start).map(a => inLang(a, lang)).filter(Boolean);
+  const seen = new Set(), out = [];
+  for (const a of picks) if (!seen.has(a.id)) { seen.add(a.id); out.push(a); }
+  $('start').innerHTML = out.map((a, i) => `<a href="${a.url}" rel="noopener"><small>${i === 0 ? (lang === 'ja' ? 'まずはこれから' : 'Start here') : L(T.theme[a.themes[0]])}</small><b>${esc(a.title)}</b></a>`).join('');
+}
+
+function render() {
+  const al = st.alang || lang;
+  const n = DATA.filter(a => al === 'all' || a.lang === al).length;
+  const nj = DATA.filter(a => a.lang === 'ja').length, ne = DATA.filter(a => a.lang === 'en').length;
+  $('stat').textContent = lang === 'ja' ? `note ${nj} 本 ・ Substack ${ne} 本` : `${nj} on note · ${ne} on Substack`;
+  $('upd').textContent = UPDATED ? fmtDate(UPDATED) : '';
+  renderToday(); renderStart(); renderFilters(); renderList();
+}
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.className = l;
+  try { localStorage.setItem('cwm-lang', l); } catch (e) {}
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  document.querySelectorAll('a[data-keeplang]').forEach(a => a.setAttribute('href', '../' + (l === 'ja' ? '?lang=ja' : '')));
+  document.title = l === 'ja' ? '記事を探す — ClimateWatchMan' : 'Find an article — ClimateWatchMan';
+  st.alang = null; st.series = ''; st.shown = 30;
+  if (DATA.length) render();
+}
+
+document.addEventListener('click', e => {
+  const lb = e.target.closest('button[data-lang]'); if (lb) { setLang(lb.dataset.lang); return; }
+  const c = e.target.closest('.chip');
+  if (c) {
+    const v = c.dataset.v, f = c.dataset.f;
+    if (f === 'fLang') { st.alang = v === lang ? null : v; st.series = ''; }
+    else { const set = f === 'fTheme' ? st.themes : f === 'fLevel' ? st.levels : st.kinds; const key = f === 'fLevel' ? +v : v; set.has(key) ? set.delete(key) : set.add(key); }
+    st.shown = 30; renderFilters(); renderList(); return;
+  }
+  const sb = e.target.closest('button[data-series]');
+  if (sb) { st.series = sb.dataset.series; st.shown = 100; renderFilters(); renderList(); $('find').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (e.target.closest('[data-clear-series]')) { st.series = ''; st.shown = 30; renderFilters(); renderList(); return; }
+  if (e.target.closest('#another')) { st.todayOffset++; renderToday(); return; }
+  if (e.target.closest('#more')) { st.shown += 30; renderList(); return; }
+  if (e.target.closest('#reset')) { st.q = ''; $('q').value = ''; st.alang = null; st.themes.clear(); st.levels.clear(); st.kinds.clear(); st.series = ''; st.sort = 'new'; st.shown = 30; renderFilters(); renderList(); }
+});
+$('q').addEventListener('input', e => { st.q = e.target.value; st.shown = 30; renderList(); });
+$('fSeries').addEventListener('change', e => { st.series = e.target.value; st.shown = st.series ? 100 : 30; renderList(); });
+$('fSort').addEventListener('change', e => { st.sort = e.target.value; renderList(); });
+
+$('q').value = st.q;
+if (innerWidth < 640) $('fbox').open = false;
+setLang(lang);
+fetch('data.json').then(r => r.json()).then(d => {
+  DATA = d.articles; UPDATED = d.updated;
+  DATA.forEach(a => (BY[a.id] = a));
+  render();
+}).catch(() => { $('list').innerHTML = '<li class="empty">Could not load the article list.</li>'; });
+</script>
+</body>
+</html>

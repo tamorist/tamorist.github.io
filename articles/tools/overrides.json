@@ -58,5 +58,21 @@
  },
  "nf4f1ce2cd77f": {
   "part": -1
+ },
+ "nb0186022aefc": {
+  "series": {
+   "ja": "気候変動関連の情報発信",
+   "en": "Climate communication"
+  },
+  "kind": "article",
+  "themes": [
+   "science",
+   "democracy"
+  ],
+  "level": 2
+ },
+ "n04fd16dd82df": {
+  "kind": "article",
+  "level": 2
  }
 }

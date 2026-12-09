@@ -1,6 +1,47 @@
 {
-"updated": "2026-12-08",
+"updated": "2026-12-09",
 "articles": [
+{
+"id": "the-first-step-a-blueprint-and-the",
+"src": "substack",
+"lang": "en",
+"title": "The First Step: A Blueprint, and the Young People Who Carry It",
+"url": "https://ttmori.substack.com/p/the-first-step-a-blueprint-and-the",
+"date": "2026-12-09",
+"series": {
+"ja": "地球のOSを書き換える",
+"en": "Rewriting the Planet’s OS"
+},
+"themes": [
+"proposal",
+"democracy"
+],
+"level": 2,
+"kind": "article",
+"excerpt": "Rewriting the Planet’s OS — Part 8",
+"pair": "n04fd16dd82df",
+"o": 338
+},
+{
+"id": "nb0186022aefc",
+"src": "note",
+"lang": "ja",
+"title": "（考察）「物理の現実」と「政治の現実」――アンダーソンとカーニー、2本の動画が映す気候政策の断層",
+"url": "https://note.com/ttmori/n/nb0186022aefc",
+"date": "2026-12-09",
+"series": {
+"ja": "気候変動関連の情報発信",
+"en": "Climate communication"
+},
+"themes": [
+"science",
+"democracy"
+],
+"level": 2,
+"kind": "article",
+"excerpt": "「物理の現実」と「政治の現実」――アンダーソンとカーニー、2本の動画が映す気候政策の断層はじめに：なぜこの2本を並べるのか片方は、「2℃に抑える扉は閉じつつある」と警告する科学者の話です。もう片方は、「規制よりも投資とインセンティブで進める」と方針転換を語る政治家の話です。 一見すると、立場の違う2人がそれぞれの意見を",
+"o": 337
+},
 {
 "id": "n3648af13baea",
 "src": "note",
@@ -18,7 +59,7 @@
 ],
 "level": 1,
 "kind": "guide",
-"excerpt": "1. （動画紹介と分析）「ケビン・アンダーソン：地球温暖化を2℃に抑える扉は閉じつつある」ほか 2. 「国家緊急ブリーフィング（NEB）」と映画が動かした英国の社会と議会――科学的現実、請願討論、そして「市民から問いかける民主主義」の現在地 ＞ トップページ： 最後に ・・・▼ 「静かな革命」の呼びかけ：",
+"excerpt": "1. （動画紹介と分析）「ケビン・アンダーソン：地球温暖化を2℃に抑える扉は閉じつつある」ほか 2. 「物理の現実」と「政治の現実」――アンダーソンとカーニー、2本の動画が映す気候政策の断層 3. 「国家緊急ブリーフィング（NEB）」と映画が動かした英国の社会と議会――科学的現実、請願討論、そして「市民から問いかける民",
 "o": 336
 },
 {
@@ -180,9 +221,10 @@
 "proposal",
 "democracy"
 ],
-"level": 3,
-"kind": "doc",
+"level": 2,
+"kind": "article",
 "excerpt": "▼ 前の記事： 最初の一歩：仕様書と、それを担う若者たち連載「地球のOSを書き換える」第8回（最終回） 前回は、これまでの気候運動がなぜ勝てなかったのかを振り返り、運動の向け先を、政治家への「お願い」から、動く仕組みを先につくって示す「実装」へと切り替えることを提案しました。 最初につくるべきものは、次の3つでした。 ",
+"pair": "the-first-step-a-blueprint-and-the",
 "o": 328
 },
 {

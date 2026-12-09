@@ -63,6 +63,7 @@ DIALOGUE = r"with Grok|with ChatGPT|with AI|論点別対話|^Dialogue|追加の�
 
 # --- Japanese/English pairs: Substack slug -> unique part of the note title --------------
 PAIRS = {
+    "the-first-step-a-blueprint-and-the": "地球のOSを書き換える（8）",
     "why-climate-campaigns-keep-losing": "地球のOSを書き換える（7）",
     "scaling-without-a-world-government": "地球のOSを書き換える（6）",
     "not-sacrifice-but-gain-designing": "地球のOSを書き換える（5）",

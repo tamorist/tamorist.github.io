@@ -350,7 +350,9 @@ function renderList() {
   // シリーズを選んだときは、古い順（第1回から）に並べる
   const asc = st.sort === 'old' || (st.series && st.sort === 'new' && !st.q);
   // o = reading order from update.py (day, then part number with Top first, then publish time)
-  const byDate = (x, y) => asc ? x.o - y.o : y.o - x.o;
+  // so = order within a series (follows the Top article where one sets it); used when a series is chosen
+  const k = st.series ? 'so' : 'o';
+  const byDate = (x, y) => asc ? x[k] - y[k] : y[k] - x[k];
   r.sort(st.sort === 'lvl' ? (x, y) => x.level - y.level || y.o - x.o : byDate);
   $('count').textContent = lang === 'ja' ? `${r.length} 件` : `${r.length} article${r.length === 1 ? '' : 's'}`;
   document.querySelectorAll('.vt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === st.view));
@@ -371,12 +373,13 @@ function renderSeries() {
   const G = {};
   hit.forEach(a => { const k = a.series.ja; (G[k] = G[k] || { s: a.series, hit: [] }).hit.push(a); });
   const groups = Object.values(G).map(g => {
-    const all = DATA.filter(a => a.series && a.series.ja === g.s.ja && (al === 'all' || a.lang === al)).sort((x, y) => x.o - y.o);
+    const all = DATA.filter(a => a.series && a.series.ja === g.s.ja && (al === 'all' || a.lang === al)).sort((x, y) => x.so - y.so);
+    const dates = all.map(a => a.date).sort();
     const tc = {}; all.forEach(a => a.themes.forEach(t => (tc[t] = (tc[t] || 0) + 1)));
     const themes = Object.keys(tc).sort((x, y) => tc[y] - tc[x]).slice(0, 3);
     const lv = [...new Set(all.map(a => a.level))].sort();
     const guide = all.find(a => a.kind === 'guide'), first = all.find(a => a.kind !== 'guide') || all[0];
-    return { ...g, all, themes, lv, guide, first, from: all[0].date, to: all[all.length - 1].date };
+    return { ...g, all, themes, lv, guide, first, from: dates[0], to: dates[dates.length - 1] };
   }).sort((x, y) => y.to.localeCompare(x.to));
   $('count').textContent = ja ? `${groups.length} シリーズ（${hit.length} 件）` : `${groups.length} series (${hit.length} articles)`;
   document.querySelectorAll('.vt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === st.view));

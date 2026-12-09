@@ -64,9 +64,27 @@ def fetch_substack():
         time.sleep(1)
     return out
 
+def fetch_top_links():
+    """For series listed in overrides.json "_series_top", read the order of note links in the
+    Top article, so the series can be shown in the order the Top article gives."""
+    import os
+    ov = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "overrides.json")))
+    out = {}
+    for series, key in ov.get("_series_top", {}).items():
+        body = get(f"https://note.com/api/v3/notes/{key}")["data"].get("body") or ""
+        seen = []
+        for k in re.findall(r"note\.com/ttmori/n/(n[0-9a-f]+)", body):
+            if k not in seen:
+                seen.append(k)
+        out[series] = {"top": key, "links": seen}
+        time.sleep(1)
+    return out
+
 if __name__ == "__main__":
     od = sys.argv[1]
     n = fetch_note(); s = fetch_substack()
     json.dump(n, open(f"{od}/note_raw.json", "w"), ensure_ascii=False, indent=1)
     json.dump(s, open(f"{od}/substack_raw.json", "w"), ensure_ascii=False, indent=1)
-    print("note", len(n), "substack", len(s))
+    t = fetch_top_links()
+    json.dump(t, open(f"{od}/top_links.json", "w"), ensure_ascii=False, indent=1)
+    print("note", len(n), "substack", len(s), "series following a Top article", len(t))

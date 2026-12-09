@@ -258,6 +258,20 @@ def main(raw):
     for i, e in enumerate(out):
         e["o"] = i
         del e["_p"]
+    # "so" = order within the series. Normally the same as "o"; for series listed in
+    # overrides "_series_top", the Top article comes first, then posts in the order the Top links them.
+    tl_path = os.path.join(raw, "top_links.json")
+    top_links = json.load(open(tl_path)) if os.path.exists(tl_path) else {}
+    for e in out:
+        if e["series"]:
+            e["so"] = e["o"]
+    for series, t in top_links.items():
+        seq = [t["top"]] + t["links"]
+        members = [e for e in out if e["series"] and e["series"]["ja"] == series]
+        ranked = sorted(members, key=lambda e: (seq.index(e["id"]) if e["id"] in seq else len(seq), e["o"]))
+        base = min(e["o"] for e in members)
+        for i, e in enumerate(ranked):
+            e["so"] = base + i
     out.reverse()
     dest = os.path.join(HERE, "..", "data.json")
     json.dump({"updated": max(e["date"] for e in out), "articles": out}, open(dest, "w"), ensure_ascii=False, indent=0)

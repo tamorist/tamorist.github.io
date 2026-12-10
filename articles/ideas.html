@@ -115,6 +115,15 @@
 
   .note { font-size: 12.5px; color: var(--muted); margin-top: 26px; }
   footer { margin-top: 40px; padding: 28px 0 44px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--faint); }
+  /* ヘッダ：記事・科学・提案への常設リンク */
+  .navl { margin-left: auto; display: flex; gap: 6px; }
+  .navl a { text-decoration: none; font-weight: 700; font-size: 12.5px; border-radius: 999px; padding: 4px 11px; white-space: nowrap; background: #fffdf8; border: 1px solid #d9d2c4; color: #1d1f1c; }
+  .navl a:hover { border-color: #1f6f78; color: #1f6f78; }
+  .navl a[aria-current="page"] { background: #1f6f78; border-color: #1f6f78; color: #fff; }
+  .navl .sh { display: none; }
+  .navl + .lang { margin-left: 0; }
+  @media (max-width: 700px) { .navl .lg { display: none; } .navl .sh { display: inline; } .navl a { padding: 4px 9px; } }
+  @media (max-width: 480px) { .top .brand .nm { display: none; } .top .wrap { gap: 8px; } .navl { gap: 4px; } .navl a { padding: 3px 8px; font-size: 12px; } }
 </style>
 </head>
 <body>
@@ -122,7 +131,7 @@
 <div class="top">
   <div class="wrap">
     <a class="brand" href="../" data-home><span aria-hidden="true"><i style="background:#c75c1a"></i> <i style="background:#d23c2f"></i> <i style="background:#4f9a74"></i></span><span class="nm">ClimateWatchMan</span></a>
-    <a class="toplink" href="./" data-keep>🔍 <span class="ja">記事を探す</span><span class="en">Articles</span></a>
+    <nav class="navl" aria-label="Articles"><a href="./" data-keep>🔍 <span class="lg"><span class="ja">記事を探す</span><span class="en">Find articles</span></span><span class="sh"><span class="ja">記事</span><span class="en">Search</span></span></a><a href="science.html" data-keep>🔬 <span class="lg"><span class="ja">気候科学マップ</span><span class="en">Climate science</span></span><span class="sh"><span class="ja">科学</span><span class="en">Science</span></span></a><a href="ideas.html" data-keep aria-current="page">🗺️ <span class="lg"><span class="ja">提案マップ</span><span class="en">Proposals</span></span><span class="sh"><span class="ja">提案</span><span class="en">Ideas</span></span></a></nav>
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="en">EN</button><button data-lang="ja">日本語</button>
     </div>
@@ -332,7 +341,11 @@ const IDEAS = [
     en: ['A Global Citizens’ Congress', 'The climate crisis and AGI stem from the same institutional limits. Design the future from outside the nation state, led by the young.',
       ['The series “A proposal for a Global Citizens’ Congress” treats the climate crisis, AGI, inequality and geopolitical instability as problems of the same structure, born of the limits of 20th-century institutions.', 'It proposes a youth-led framework for forming global will. The idea grew out of a dialogue with an AI (Grok) and is the origin of the Youth GCC in the integrated plan.'],
       ['Global Citizens’ Congress', 'Intergenerational injustice', 'AGI', 'Youth-led']],
-    series: ['地球市民会議'], rel: ['gcc', 'info'] },
+    // 「地球市民会議の提案」シリーズを主に。Grok との対話記事は冗長なので、最後に補足として
+    ids: ['na924ec20de99', 'nbe1ba7c64b5f', 'nf2556538e048', 'n5d42e71f3cd0', 'n0353658ac645', 'nf4f1ce2cd77f', 'n5c7c99c2537d'],
+    series: ['地球市民会議', 'AIとの気候対話（Grok）'],
+    tail: { re: 'Grok|追加の考察|Additional thoughts', ja: '補足：Grok との対話（原文と考察）', en: 'Supplement: the dialogue with Grok (original and notes)' },
+    rel: ['gcc', 'info'] },
 
   { id: 'info', g: 'demo', icon: '📚',
     ja: ['知の公共循環（民主主義の情報改革）', '民主主義が機能しないのは、制度ではなく「知の循環」の問題。気候から始める、知の公共インフラ。',
@@ -379,6 +392,7 @@ try { const s = localStorage.getItem('cwm-lang'); if (s === 'en' || s === 'ja') 
 const qs = new URLSearchParams(location.search);
 if (qs.get('lang') === 'en' || qs.get('lang') === 'ja') lang = qs.get('lang');
 let DATA = [], BY = {}, UPDATED = '';
+const REL_LABEL = ['つながる提案', 'Related ideas'];
 const IDX = Object.fromEntries(IDEAS.map(x => [x.id, x]));
 const t = x => (lang === 'ja' ? x.ja : x.en);
 function fmtDate(d) { const [y, m, dd] = d.split('-'); return lang === 'ja' ? `${y}年${+m}月${+dd}日` : new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
@@ -421,7 +435,9 @@ function openPanel(id, push) {
   const x = IDX[id]; if (!x) return;
   const [title, short, paras, terms] = t(x);
   const grp = GROUPS[x.g] ? t(GROUPS[x.g]) : (lang === 'ja' ? '統合案' : 'The integrated plan');
-  const arts = articlesOf(x), first = arts[0], rest = arts.slice(1);
+  const all = articlesOf(x), tre = x.tail && new RegExp(x.tail.re, 'i');
+  const arts = tre ? all.filter(a => !tre.test(a.title)) : all, tail = tre ? all.filter(a => tre.test(a.title)) : [];
+  const first = arts[0], rest = arts.slice(1);
   const jaTag = a => (lang === 'en' && a.lang === 'ja' ? ' <span class="ja-only">· Japanese</span>' : '');
   const item = a => `<li><a href="${a.url}" rel="noopener">${esc(a.title)}<small>${a.src === 'note' ? 'note' : 'Substack'} · ${fmtDate(a.date)}${jaTag(a)}</small></a></li>`;
   const sLinks = (x.series || []).map(s => { const a = DATA.find(v => v.series && v.series.ja === s); const nm = a ? (lang === 'ja' ? a.series.ja : a.series.en) : s;
@@ -435,8 +451,9 @@ function openPanel(id, push) {
       <div class="terms">${terms.map(w => `<span>${esc(w)}</span>`).join('')}</div>
       ${first ? `<h4>${lang === 'ja' ? 'まず読む' : 'Read first'}</h4><a class="first" href="${first.url}" rel="noopener"><small>${first.src === 'note' ? 'note' : 'Substack'} · ${fmtDate(first.date)}${jaTag(first)}</small><b>${esc(first.title)}</b></a>` : ''}
       ${rest.length ? `<h4>${lang === 'ja' ? `関連する記事（${rest.length}本）` : `More articles (${rest.length})`}</h4><ul class="alist">${rest.map(item).join('')}</ul>` : ''}
+      ${tail.length ? `<h4>${esc(lang === 'ja' ? x.tail.ja : x.tail.en)}${lang === 'ja' ? `（${tail.length}本）` : ` (${tail.length})`}</h4><ul class="alist">${tail.map(item).join('')}</ul>` : ''}
       ${ext || sLinks ? `<div class="links">${ext}${sLinks}</div>` : ''}
-      ${rel ? `<h4>${lang === 'ja' ? 'つながる提案' : 'Related ideas'}</h4><div class="rel">${rel}</div>` : ''}
+      ${rel ? `<h4>${lang === 'ja' ? REL_LABEL[0] : REL_LABEL[1]}</h4><div class="rel">${rel}</div>` : ''}
     </div></div>`;
   const d = $('panel');
   if (!d.open) d.showModal();

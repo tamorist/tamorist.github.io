@@ -128,14 +128,23 @@
   @media (max-width: 760px) { .author { grid-template-columns: 1fr; } }
 
   footer { padding: 32px 0 48px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--faint); }
+  /* ヘッダ：記事・科学・提案への常設リンク */
+  .navl { margin-left: auto; display: flex; gap: 6px; }
+  .navl a { text-decoration: none; font-weight: 700; font-size: 12.5px; border-radius: 999px; padding: 4px 11px; white-space: nowrap; background: #fffdf8; border: 1px solid #d9d2c4; color: #1d1f1c; }
+  .navl a:hover { border-color: #1f6f78; color: #1f6f78; }
+  .navl a[aria-current="page"] { background: #1f6f78; border-color: #1f6f78; color: #fff; }
+  .navl .sh { display: none; }
+  .navl + .lang { margin-left: 0; }
+  @media (max-width: 700px) { .navl .lg { display: none; } .navl .sh { display: inline; } .navl a { padding: 4px 9px; } }
+  @media (max-width: 480px) { .top .brand .nm { display: none; } .top .wrap { gap: 8px; } .navl { gap: 4px; } .navl a { padding: 3px 8px; font-size: 12px; } }
 </style>
 </head>
 <body>
 
 <div class="top">
   <div class="wrap">
-    <a class="brand" href="#"><span aria-hidden="true"><i style="background:#c75c1a"></i> <i style="background:#d23c2f"></i> <i style="background:#4f9a74"></i></span>ClimateWatchMan</a>
-    <a class="toplink" href="articles/" data-keeplang>🔍 <span class="ja">記事を探す</span><span class="en">Articles</span></a>
+    <a class="brand" href="#"><span aria-hidden="true"><i style="background:#c75c1a"></i> <i style="background:#d23c2f"></i> <i style="background:#4f9a74"></i></span><span class="nm">ClimateWatchMan</span></a>
+    <nav class="navl" aria-label="Articles"><a href="articles/" data-keeplang>🔍 <span class="lg"><span class="ja">記事を探す</span><span class="en">Find articles</span></span><span class="sh"><span class="ja">記事</span><span class="en">Search</span></span></a><a href="articles/science.html" data-keeplang>🔬 <span class="lg"><span class="ja">気候科学マップ</span><span class="en">Climate science</span></span><span class="sh"><span class="ja">科学</span><span class="en">Science</span></span></a><a href="articles/ideas.html" data-keeplang>🗺️ <span class="lg"><span class="ja">提案マップ</span><span class="en">Proposals</span></span><span class="sh"><span class="ja">提案</span><span class="en">Ideas</span></span></a></nav>
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="en">EN</button><button data-lang="ja">日本語</button>
     </div>

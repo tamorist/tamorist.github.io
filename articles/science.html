@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" class="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate science map — ClimateWatchMan</title>
+<meta name="author" content="Tatsuya Mori (@ttmori)">
+<meta name="description" content="The climate science in the ClimateWatchMan articles, as cards by topic: warming now, the carbon budget, tipping points, ice and oceans, impacts, uncertainty. Click a card for a short explanation and the articles. 気候科学マップ：テーマ別のカードから記事へ。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Climate science map — ClimateWatchMan">
+<meta property="og:description" content="The climate science from the articles, one card per topic: what it is, and where to read more.">
+<meta property="og:site_name" content="ClimateWatchMan">
+<meta property="og:url" content="https://tamorist.github.io/articles/science.html">
+<meta property="og:image" content="https://tamorist.github.io/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ttmori">
+<link rel="canonical" href="https://tamorist.github.io/articles/science.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23141614'/%3E%3Ccircle cx='10' cy='16' r='3.4' fill='%23e0634c'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23e5483b'/%3E%3Ccircle cx='22' cy='16' r='3.4' fill='%234f9a74'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f6f2ea; --bg2: #fffdf8; --bg3: #ece6da; --ink: #1d1f1c; --muted: #6b6a63; --faint: #d9d2c4; --dark: #141614; --acc: #1f6f78;
+    --c-core: #c75c1a; --c-start: #c75c1a; --c-earth: #2f6f9f; --c-people: #c0392b; --c-know: #6b4fa0; --c-cause: #8a6d1f; --c-watch: #3f7d4e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.7; font-size: 16px;
+    font-family: Inter, "Noto Sans JP", -apple-system, "Hiragino Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+  html.ja body { font-family: "Noto Sans JP", -apple-system, "Hiragino Sans", sans-serif; }
+  html.ja .en, html.en .ja { display: none !important; }
+  .serif { font-family: "Noto Serif JP", Georgia, serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  a { color: inherit; }
+  .eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; font-weight: 700; }
+
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(246,242,234,.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--faint); }
+  .top .wrap { display: flex; align-items: center; gap: 12px; height: 52px; font-size: 13px; }
+  .brand { font-weight: 900; text-decoration: none; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+  .brand i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: -4px; }
+  .toplink { margin-left: auto; text-decoration: none; font-weight: 700; color: var(--acc); white-space: nowrap; }
+  .lang { display: flex; border: 1px solid var(--faint); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+  .lang button { font: inherit; font-size: 12px; background: transparent; color: var(--muted); border: 0; padding: 5px 10px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
+  @media (max-width: 480px) { .top .brand .nm { display: none; } }
+
+  .hero { background: var(--dark); color: #efece4; padding: 52px 0 40px; }
+  .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.35; font-weight: 900; margin: 0 0 14px; }
+  .hero p { color: #bdbab1; max-width: 700px; font-size: 15.5px; margin: 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .tabs a { font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid #3a3d37; border-radius: 999px; padding: 4px 13px; color: #efece4; }
+  .tabs a[aria-current="page"] { background: #efece4; color: var(--dark); }
+
+  section { padding: 34px 0 6px; }
+  h2 { font-size: 21px; margin: 0 0 6px; font-weight: 900; }
+  .lead { margin: 0 0 16px; color: #45463f; font-size: 15px; max-width: 760px; }
+  h3.grp { font-size: 14px; letter-spacing: .06em; margin: 22px 0 10px; display: flex; align-items: center; gap: 8px; }
+  h3.grp::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+
+  /* 統合案：3つの柱 */
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pillars .pillar:first-child { grid-column: 1 / -1; }
+  .pillar { background: #e7f1ef; border: 1px solid #b9d8d4; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .pillar > b { font-size: 13px; color: var(--c-core); letter-spacing: .04em; padding: 0 4px; }
+  .pillar .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; }
+  @media (max-width: 760px) { .pillars { grid-template-columns: 1fr; } }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .card { --c: var(--c-core); font: inherit; text-align: left; color: inherit; cursor: pointer; background: var(--bg2); border: 1px solid var(--faint); border-top: 4px solid var(--c); border-radius: 14px; padding: 13px 14px 12px; display: flex; flex-direction: column; gap: 4px; transition: transform .12s, box-shadow .12s, border-color .12s; }
+  .card:hover, .card:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20,22,20,.08); border-color: var(--c); outline: none; }
+  .card .ic { font-size: 24px; line-height: 1.2; }
+  .card b { font-size: 15.5px; line-height: 1.45; }
+  .card .s { font-size: 13px; color: #4f504a; line-height: 1.55; }
+  .card .n { margin-top: auto; padding-top: 4px; font-size: 12px; color: var(--c); font-weight: 700; }
+  .card.big { grid-column: 1 / -1; flex-direction: row; gap: 14px; align-items: center; border-top-width: 1px; border-left: 6px solid var(--c); }
+  .card.big .ic { font-size: 34px; }
+  .card.big b { font-size: 18px; }
+  .card.big > div { display: flex; flex-direction: column; gap: 2px; }
+  .basis { margin: 14px 0 0; padding: 12px 14px; background: var(--bg3); border-radius: 12px; font-size: 13.5px; color: #45463f; }
+
+  /* 詳細パネル */
+  dialog { border: 0; padding: 0; border-radius: 18px; width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 40px); background: var(--bg2); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  dialog::backdrop { background: rgba(20,22,20,.55); }
+  .pn { display: flex; flex-direction: column; max-height: calc(100vh - 40px); }
+  .pn header { padding: 18px 20px 12px; border-top: 6px solid var(--c); border-radius: 18px 18px 0 0; position: relative; }
+  .pn header .ic { font-size: 30px; }
+  .pn header h2 { font-size: 21px; margin: 2px 40px 2px 0; line-height: 1.4; }
+  .pn header .g { font-size: 12px; font-weight: 800; color: var(--c); letter-spacing: .06em; }
+  .pn .x { position: absolute; right: 12px; top: 14px; font: inherit; font-size: 22px; line-height: 1; background: var(--bg3); border: 0; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; color: var(--ink); }
+  .pn .body { padding: 0 20px 20px; overflow-y: auto; }
+  .pn .desc p { margin: 0 0 10px; font-size: 15px; }
+  .terms { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+  .terms span { font-size: 12.5px; border: 1px solid var(--faint); border-radius: 999px; padding: 1px 10px; background: var(--bg); }
+  .pn h4 { font-size: 13px; letter-spacing: .06em; color: var(--muted); margin: 16px 0 8px; }
+  .first { display: block; text-decoration: none; background: #fff; border: 1px solid var(--c); border-left: 5px solid var(--c); border-radius: 10px; padding: 10px 12px; }
+  .first small { display: block; font-size: 11.5px; font-weight: 800; color: var(--c); }
+  .first b { font-size: 15px; line-height: 1.5; }
+  .first:hover b { text-decoration: underline; }
+  .alist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--faint); border-radius: 10px; background: #fff; }
+  .alist li { border-top: 1px solid #efe9de; }
+  .alist li:first-child { border-top: 0; }
+  .alist a { display: block; padding: 7px 12px; text-decoration: none; font-size: 14px; line-height: 1.5; }
+  .alist a:hover { background: #fbf7ee; }
+  .alist a small { display: block; font-size: 11.5px; color: var(--muted); }
+  .alist .ja-only { color: #9b3a24; font-weight: 700; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .links a, .links button { font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid var(--faint); background: var(--bg); border-radius: 999px; padding: 4px 12px; cursor: pointer; color: var(--ink); }
+  .links a.pri { background: var(--c); border-color: var(--c); color: #fff; }
+  .links a:hover, .links button:hover { border-color: var(--ink); }
+  .links a.pri:hover { filter: brightness(1.08); }
+  .rel { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rel button { font: inherit; font-size: 13px; border: 1px solid var(--faint); background: var(--bg); border-radius: 10px; padding: 4px 10px; cursor: pointer; color: var(--ink); }
+  .rel button:hover { border-color: var(--ink); }
+  @media (max-width: 560px) {
+    dialog { width: 100vw; max-width: 100vw; max-height: 92vh; margin: auto 0 0; border-radius: 18px 18px 0 0; }
+    .pn { max-height: 92vh; }
+  }
+
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 26px; }
+  footer { margin-top: 40px; padding: 28px 0 44px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--faint); }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="../" data-home><span aria-hidden="true"><i style="background:#c75c1a"></i> <i style="background:#d23c2f"></i> <i style="background:#4f9a74"></i></span><span class="nm">ClimateWatchMan</span></a>
+    <a class="toplink" href="./" data-keep>🔍 <span class="ja">記事を探す</span><span class="en">Articles</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="ja">日本語</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#807d75"><a href="../" data-home style="text-decoration:none">ClimateWatchMan</a> / <a href="./" data-keep style="text-decoration:none"><span class="ja">記事</span><span class="en">Articles</span></a> / <span class="ja">気候科学マップ</span><span class="en">Climate science</span></p>
+    <h1 class="serif"><span class="ja">気候科学マップ</span><span class="en">A map of the climate science</span></h1>
+    <p><span class="ja">気候危機の科学を、テーマごとのカードにしました。カードを押すと、短い説明と、読むべき記事、姉妹サイトの関連ページが開きます。</span><span class="en">The science of the climate crisis, one card per topic. Click a card for a short explanation, the articles to read, and related pages on the sister sites.</span></p>
+    <nav class="tabs">
+      <a href="./" data-keep>🔍 <span class="ja">記事を探す</span><span class="en">Find an article</span></a>
+      <a href="science.html" data-keep aria-current="page">🔬 <span class="ja">気候科学マップ</span><span class="en">Climate science</span></a>
+      <a href="ideas.html" data-keep>🗺️ <span class="ja">提案マップ</span><span class="en">Proposals</span></a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div id="core"></div>
+    <div id="basis"></div>
+    <p class="note"><span class="ja">カードの説明は、記事と姉妹サイトの内容をもとにした要約です。数値には出典を添えています。</span><span class="en">Card texts summarise the articles and the sister sites; figures carry their sources.</span> <span id="upd"></span></p>
+  </div>
+</section>
+
+<dialog id="panel" aria-labelledby="pTitle"></dialog>
+
+<footer>
+  <div class="wrap">
+    <a href="../" data-home><span class="ja">← ClimateWatchMan（すべてのサイト）</span><span class="en">← ClimateWatchMan (all sites)</span></a> ·
+    <a href="./" data-keep><span class="ja">記事を探す</span><span class="en">Find an article</span></a> ·
+    <a href="ideas.html" data-keep><span class="ja">提案マップ</span><span class="en">Proposals</span></a> ·
+    <a href="../tipping-point/" data-site><span class="ja">臨界点の手前で</span><span class="en">Before the Tipping Point</span></a> ·
+    note：<a href="https://note.com/ttmori/n/n74c998c7c110"><span class="ja">目次</span><span class="en">index</span></a> · Substack：<a href="https://ttmori.substack.com/p/welcome"><span class="ja">目次</span><span class="en">index</span></a>
+  </div>
+</footer>
+
+<script>
+const GOATCOUNTER_CODE = 'climatewatchman';
+(function () {
+  if (!GOATCOUNTER_CODE || !/\.github\.io$/.test(location.hostname)) return;
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
+  document.head.appendChild(s);
+})();
+
+/* ---- 気候科学カードの定義（形式は ideas.html と同じ） -------------------------------
+   ids: 読む記事（先頭が「まず読む」） series: 連載ごと加える  links: [ja, en, url(ja), url(en)] */
+const GROUPS = {
+  earth:  { c: 'earth',  ja: '地球で何が起きているか', en: 'What is happening to the planet' },
+  people: { c: 'people', ja: '人と暮らしへの影響', en: 'What it means for people' },
+  know:   { c: 'know',   ja: '科学をどう受け止めるか', en: 'How to read the science' },
+  cause:  { c: 'cause',  ja: '原因：排出はどこから', en: 'The cause: where emissions come from' },
+  watch:  { c: 'watch',  ja: '動画で知る', en: 'Learn by video' },
+};
+const TP = (h, ja, en) => [ja, en, `../tipping-point/?lang=ja${h}`, `../tipping-point/${h}`];
+const BASICS = (h, ja, en) => [ja, en, `../tipping-point/basics.html?lang=ja${h}`, `../tipping-point/basics.html${h}`];
+const SITEL = (p, ja, en) => [ja, en, `../${p}/?lang=ja`, `../${p}/`];
+const IDEAS = [
+  { id: 'whole', g: 'start', big: true, icon: '🌍',
+    ja: ['まずは全体像から', '何が起きているのか、なぜ止まらないのか、何を変えるべきか。気候危機を1本でつかむための入口です。',
+      ['気候危機は、気温が少しずつ上がるだけの問題ではありません。地球のしくみそのものが、後戻りしにくい転換点に近づいています。', 'まずは「全体像」の記事で、地球で起きていること・なぜ止まらないのか・何を変えるべきかをひと続きでつかみ、気になったテーマのカードに進んでください。しくみを基礎から知りたい方は、姉妹サイトの「気候のしくみ」もどうぞ。'],
+      ['全体像', '転換点', 'はじめての方へ']],
+    en: ['Start with the big picture', 'What is happening, why it isn’t stopping, and what needs to change — the climate crisis in one read.',
+      ['The climate crisis is not just temperatures creeping up. The Earth system itself is nearing turning points that are hard to come back from.', 'Start with the big-picture article, then follow whichever card interests you. For the basics of how the climate works, see “How the climate works” on the sister site.'],
+      ['Big picture', 'Turning points', 'New here']],
+    ids: ['n6f31ff35f67f', 'nde3312253690', 'n276cf0cff243', 'n19c5fef75760', 'nf828dc98a034', 'n37e71a2c41c9'],
+    links: [BASICS('', '気候のしくみ（臨界点の手前で）', 'How the climate works (Before the Tipping Point)'), TP('', '臨界点の手前で', 'Before the Tipping Point')], rel: ['now', 'tipping', 'communicate'] },
+
+  { id: 'now', g: 'earth', icon: '🌡️',
+    ja: ['いま何が起きているか：加速する温暖化', '温暖化は「直線」ではなく、加速している。2024年は、単年で初めて1.5℃を超えた。',
+      ['世界の平均気温は、2024年に産業革命前より約1.55℃高くなり、単年で初めて1.5℃を超えました（WMO）。人間による温暖化は、10年あたり約0.27℃というこれまでにない速さで進んでいます（Forster ほか 2025）。', '記事では、温暖化を「なだらかな上昇」ではなく、状態が切り替わる「相転移」に近いものとして捉え、予測に含まれにくい加速の要因や、2030〜2050年に気候変動が社会の中心課題になっていく姿を考えています。'],
+      ['1.55℃（2024年）', '加速', '相転移', '2030〜2050年']],
+    en: ['What is happening now: accelerating warming', 'Warming is not a straight line; it is speeding up. 2024 was the first single year above 1.5°C.',
+      ['Global temperature in 2024 was about 1.55°C above pre-industrial levels — the first single year above 1.5°C (WMO). Human-induced warming is advancing at about 0.27°C per decade, an unprecedented rate (Forster et al. 2025).', 'The articles treat warming less as a gentle slope than as something closer to a phase change, look at sources of acceleration that forecasts tend to leave out, and picture climate change becoming society’s central issue in 2030–2050.'],
+      ['1.55°C (2024)', 'Acceleration', 'Phase change', '2030–2050']],
+    ids: ['nd39ca98b9875', 'n74b208bcde53', 'nf828dc98a034', 'n13062fa831dc', 'n452a8f54e241', 'nd21cc79d00f7'],
+    links: [TP('#now', 'いまの数字（臨界点の手前で）', 'The numbers now (Before the Tipping Point)')], rel: ['budget', 'uncertainty'] },
+
+  { id: 'budget', g: 'earth', icon: '⏳',
+    ja: ['1.5℃・2℃と、残りの炭素予算', '1.5℃に抑えるために出せるCO₂は、いまの排出ペースで約4年分。2℃も遠のいている。',
+      ['気温の上昇は、これまでに出したCO₂の総量にほぼ比例します。そのため、ある気温で止めるために「あと出せる量」（炭素予算）が決まります。2026年初めの時点で、1.5℃に50%の確率で抑えるための残りは約1,700億トンで、いまの年約420億トンのペースでは約4年分です（Global Carbon Budget 2025）。', '記事では、2℃に抑える扉も閉じつつあるという科学者の警告と、規制より投資を優先する政治の方針転換を並べ、「物理の現実」と「政治の現実」のずれを考えています。'],
+      ['炭素予算', '1.5℃', '2℃', '物理と政治のずれ']],
+    en: ['1.5°C, 2°C and the remaining carbon budget', 'The CO₂ we can still emit for 1.5°C is about four years at today’s rate. 2°C is slipping away too.',
+      ['Warming is roughly proportional to the total CO₂ ever emitted, so stopping at a given temperature leaves a fixed amount we can still emit — the carbon budget. From the start of 2026, the budget for a 50% chance of 1.5°C is about 170 billion tonnes: some four years at today’s ~42 billion tonnes a year (Global Carbon Budget 2025).', 'The articles set a scientist’s warning that the door to 2°C is closing beside a political turn from regulation toward investment, and look at the gap between physical and political reality.'],
+      ['Carbon budget', '1.5°C', '2°C', 'Physics vs politics']],
+    ids: ['n2a240121e98d', 'nb0186022aefc', 'n34b34c7cdef9'],
+    links: [TP('#budget', '炭素予算（臨界点の手前で）', 'The carbon budget (Before the Tipping Point)')], rel: ['now', 'tipping', 'energy'] },
+
+  { id: 'tipping', g: 'earth', icon: '🧊',
+    ja: ['ティッピングポイント（臨界点）と連鎖', 'ある温度を越えると、止めても戻りにくい変化が始まる。ひとつの崩れが、次を呼ぶおそれもある。',
+      ['氷床、永久凍土、熱帯雨林、サンゴ礁、大西洋の海洋循環などには、ある温度を越えると自分で変化を進めてしまう「臨界点」があると考えられています。1.5℃前後でも、いくつかを越える可能性があります（Armstrong McKay ほか 2022）。', 'ひとつの臨界点を越えると別の臨界点を押す「連鎖」や、地球が温まり続ける「温室地球」へのリスクを、記事と動画で紹介しています。'],
+      ['臨界点', '連鎖', '温室地球', 'IPCCの予測に含まれにくいリスク']],
+    en: ['Tipping points and cascades', 'Past certain temperatures, changes begin that are hard to reverse even if warming stops — and one can set off another.',
+      ['Ice sheets, permafrost, rainforests, coral reefs and the Atlantic circulation are thought to have tipping points beyond which change becomes self-sustaining. Several may be crossed at around 1.5°C (Armstrong McKay et al. 2022).', 'Articles and videos cover cascades, where one tipping point pushes the next, and the risk of a “hothouse Earth”.'],
+      ['Tipping points', 'Cascades', 'Hothouse Earth', 'Risks outside the forecasts']],
+    ids: ['nb8fc0f1c0f09', 'n57b096a6d331', 'n74b208bcde53', 'na40cf1ab88c8', 'nb3561b891a16', 'n96a8b3d60a40'],
+    links: [TP('#tipping', '臨界点の一覧（臨界点の手前で）', 'The tipping points (Before the Tipping Point)'), TP('#cascade', '連鎖（臨界点の手前で）', 'Cascades (Before the Tipping Point)')], rel: ['ocean', 'budget', 'uncertainty'] },
+
+  { id: 'ocean', g: 'earth', icon: '🌊',
+    ja: ['氷・海面・海の循環（AMOC）', '氷床が崩れれば海面は何メートルも上がる。大西洋の「血流」が弱まれば、世界の気候が変わる。',
+      ['グリーンランドと南極の氷床は、いったん崩れはじめると何百年、何千年と海面を押し上げ続けます。北極は世界平均の約4倍の速さで温まっています（Rantanen ほか 2022）。', '大西洋の深層をめぐる海洋循環（AMOC）が弱まったり止まったりすると、ヨーロッパの気候、モンスーン、海面に大きな影響が出ます。記事では、氷の崩壊と海面上昇、AMOCの崩壊が何を意味するかを扱っています。'],
+      ['氷床', '海面上昇', 'AMOC', '北極の温暖化']],
+    en: ['Ice, sea level and the ocean circulation (AMOC)', 'If the ice sheets go, seas rise by metres. If the Atlantic’s “bloodstream” weakens, the world’s climate shifts.',
+      ['Once the Greenland and Antarctic ice sheets start to break up, they keep raising the sea for centuries to millennia. The Arctic is warming about four times faster than the global average (Rantanen et al. 2022).', 'A weakening or shutdown of the Atlantic overturning circulation (AMOC) would hit Europe’s climate, the monsoons and sea levels. The articles cover ice loss and sea-level rise, and what an AMOC collapse would mean.'],
+      ['Ice sheets', 'Sea-level rise', 'AMOC', 'Arctic warming']],
+    ids: ['nb3561b891a16', 'na40cf1ab88c8', 'nfd53704950f8', 'n96a8b3d60a40'],
+    links: [BASICS('#amplifiers', '北極と増幅のしくみ（気候のしくみ）', 'The Arctic and amplifiers (How the climate works)')], rel: ['tipping', 'bio'] },
+
+  { id: 'bio', g: 'earth', icon: '🦋',
+    ja: ['生態系と生物多様性', '気候変動と生態系の崩れは、互いを強め合う。自然の崩れは、人間社会の土台の崩れでもある。',
+      ['気温の上昇、海の熱波や酸性化、土地の使い方の変化が重なり、多くの生き物と生態系が追い詰められています。生態系が弱ると、CO₂を吸収する力も落ち、温暖化がさらに進むおそれがあります。', '記事と関連動画では、崩れつつある生態系と、それが食料・水・暮らしなど人間社会に何をもたらすかを紹介しています。食と土地の使い方については、姉妹サイト「830億の理由」も参考にしてください。'],
+      ['生物多様性', '生態系', '食と土地']],
+    en: ['Ecosystems and biodiversity', 'Climate change and ecosystem collapse feed each other — and nature’s collapse undermines human society too.',
+      ['Warming, marine heatwaves, acidification and land-use change are pushing many species and ecosystems to the edge. Weakened ecosystems absorb less CO₂, which can speed warming further.', 'The article and its videos look at failing ecosystems and what that means for food, water and livelihoods. For food and land use, see the sister site 83 Billion Reasons.'],
+      ['Biodiversity', 'Ecosystems', 'Food and land']],
+    ids: ['n29ff0f538859', 'n2e3e7bce1a64'],
+    links: [SITEL('83-billion', '830億の理由（食と土地）', '83 Billion Reasons (food and land)')], rel: ['ocean', 'harm'] },
+
+  { id: 'harm', g: 'people', icon: '🔥',
+    ja: ['失われる命と暮らし', '熱波・干ばつ・洪水。いまの排出は、未来の犠牲者を「確定」させている。',
+      ['温暖化の被害は、遠い未来の話ではありません。熱波、干ばつ、豪雨、食料不足は、すでに多くの命と暮らしを奪っています。', '炭素を1,000トン燃やすごとに、将来どこかで1人が早く亡くなるという推計（1,000トンルール）をもとに、いまの排出が確定させる犠牲者を数える姉妹サイト「戦死者カウンター」をつくりました。記事では、そのサイトの考え方と、猛暑の中での働き方・経済のあり方も考えています。'],
+      ['1,000トンルール', '熱波', '気候の不公正', '働き方']],
+    en: ['Lives and livelihoods lost', 'Heatwaves, droughts and floods. Today’s emissions lock in tomorrow’s deaths.',
+      ['The damage is not a distant prospect: heatwaves, droughts, floods and food shortages are already costing lives and livelihoods.', 'Using the estimate that every 1,000 tonnes of carbon burned causes one premature death somewhere in the future (the “1,000-ton rule”), the sister site The Slow War counts the deaths today’s emissions lock in. The articles explain the idea and also ask how we should work and run the economy in a hotter world.'],
+      ['1,000-ton rule', 'Heatwaves', 'Climate injustice', 'Work']],
+    ids: ['n2e4358c3f4f6', 'n74c5bfc4a734', 'n452a8f54e241'],
+    links: [SITEL('slow-war', '戦死者カウンター（Slow War）', 'The Slow War')], rel: ['now', 'emissions'] },
+
+  { id: 'uncertainty', g: 'know', icon: '🔭',
+    ja: ['予測の限界と「過小評価」', '予測は外れうる。北極の海氷のように、観測が予測より速く進んできた例もある。',
+      ['気候モデルは強力な道具ですが、メタンの急な放出や氷床の崩れのように、モデルに入れにくい現象があります。そのため、予測は被害を小さく見積もりやすい、という指摘があります（見方は分かれています）。', '記事では、「予測できる」という前提そのものを問い直し、外れた未来も生き抜けるように、不確実性を前提に社会が決めるしくみ（民主的リスクガバナンス）を考えています。主流の見方と高リスクの見方の違いは、「気候のしくみ」のページで比べられます。'],
+      ['不確実性', '過小評価', '予測不可能宣言', 'リスクガバナンス']],
+    en: ['The limits of prediction, and underestimation', 'Forecasts can be wrong — and some changes, like Arctic sea-ice loss, have run faster than projected.',
+      ['Climate models are powerful tools, but some processes, such as sudden methane release or ice-sheet collapse, are hard to build in, so some argue forecasts tend to understate the damage (views differ).', 'The articles question the assumption that the future can be predicted, and argue for a society that decides on the basis of uncertainty (democratic risk governance). Mainstream and high-risk views can be compared on the “How the climate works” page.'],
+      ['Uncertainty', 'Underestimation', 'Declaration of unpredictability', 'Risk governance']],
+    ids: ['n4dc58c50d127', 'n1c7b74585c9b', 'n13062fa831dc', 'nd39ca98b9875', 'n05aff4c92a58'],
+    links: [BASICS('#unknowns', 'わかっていないこと（気候のしくみ）', 'What we don’t know (How the climate works)')], rel: ['tipping', 'communicate'] },
+
+  { id: 'communicate', g: 'know', icon: '🧠',
+    ja: ['なぜ伝わらないのか、なぜ動けないのか', '情報が足りないからではない。近代社会の価値観や心のしくみと、ぶつかっているから。',
+      ['気候危機は、データが十分にあるのに、なかなか「自分ごと」として伝わりません。記事では、その理由を、メディアやSNSの問題だけでなく、成長や進歩を前提にした近代の価値観とのぶつかり合いとして考えます。', '「まだ時間がある」から一気に「もう手遅れ」へ移ってしまう無行動の罠や、「分かっているのに、動けない」社会の構造も扱っています。'],
+      ['伝わらない理由', '無行動の罠', '近代の価値観']],
+    en: ['Why it doesn’t get through, and why we don’t act', 'Not for lack of information, but because it collides with modern values and how our minds work.',
+      ['Despite abundant data, the climate crisis rarely feels personal. The articles trace this not only to media and social networks but to a collision with modern values built on growth and progress.', 'They also look at the inaction trap of jumping from “there’s still time” straight to “it’s too late”, and at a society that knows but does not move.'],
+      ['Why it fails to get through', 'Inaction trap', 'Modern values']],
+    ids: ['n91d5dcac1515', 'n13062fa831dc', 'nd84741149abd', 'n0d30e51c9595', 'n02e0cc2a1a27', 'n3dff326172f5'],
+    links: [], rel: ['uncertainty', 'whole'] },
+
+  { id: 'energy', g: 'cause', icon: '⚡',
+    ja: ['CO₂の出どころとエネルギー', '排出の大半は化石燃料から。再エネが増えても、それだけでは脱炭素にならない。',
+      ['連載「脱炭素への道」は、世界のCO₂排出とエネルギーの構造をデータから見たうえで、再生可能エネルギーの拡大がそのまま脱炭素を意味しない理由、移行の現実の壁、制度と暮らしの変革までを順に扱います。'],
+      ['化石燃料', '再生可能エネルギー', '移行の壁', '暮らしの変革']],
+    en: ['Where CO₂ comes from, and energy', 'Most emissions come from fossil fuels — and adding renewables alone does not decarbonise.',
+      ['The series “The road to decarbonisation” starts from data on global CO₂ emissions and energy, then explains why more renewables do not by themselves mean decarbonisation, the practical barriers to transition, and changes in institutions and daily life.'],
+      ['Fossil fuels', 'Renewables', 'Transition barriers', 'Lifestyle change']],
+    series: ['脱炭素への道'], links: [], rel: ['emissions', 'budget'] },
+
+  { id: 'emissions', g: 'cause', icon: '📊',
+    ja: ['誰が排出しているのか：排出の不均衡', '排出は平等ではない。世界の排出のおよそ半分は、所得上位10%から。',
+      ['気候変動は「一人ひとりの努力不足」の問題として語られがちですが、排出は大きく偏っています。所得上位10%が世界の排出のおよそ半分を占め、下位50%は約1割にとどまります（Chancel 2022）。', '連載「CO2排出不均衡と政策」では、排出がどこから生まれているのか、なぜ気候政策がつぎはぎになるのかを考えます。富と排出の偏りは、姉妹サイト「足りる経済へ」で詳しく見られます。'],
+      ['上位10%', '排出の不均衡', '社会契約']],
+    en: ['Who emits: unequal emissions', 'Emissions are not equal: roughly half of the world’s come from the top 10% by income.',
+      ['Climate change is often framed as a matter of individual effort, but emissions are highly skewed: the top 10% by income account for roughly half of global emissions, the bottom 50% for about a tenth (Chancel 2022).', 'The series “Emission inequality and policy” asks where emissions come from and why climate policy ends up patchy. The sister site Enough for All looks at wealth and emissions in detail.'],
+      ['Top 10%', 'Emission inequality', 'Social contract']],
+    series: ['CO2排出不均衡と政策'], links: [SITEL('enough', '足りる経済へ（格差と排出）', 'Enough for All (inequality and emissions)')], rel: ['energy', 'harm'] },
+
+  { id: 'videos', g: 'watch', icon: '🎬',
+    ja: ['動画で知る：科学者の話を聞く', '気候のメカニズム、危険性、ティッピングポイント。YouTubeの動画を、テーマ別に紹介しています。',
+      ['連載「気候変動を観る」では、YouTubeなどの動画を、基本の理解、気候のメカニズム、危険性や過小評価、ティッピングポイントとAMOC、社会や技術との関わりなどのテーマに分けて紹介しています。', '文章より先に、科学者が自分の言葉で語るのを聞いてみたい方におすすめです。'],
+      ['YouTube', '科学者の解説', 'テーマ別']],
+    en: ['Learn by video: hear from scientists', 'Climate mechanisms, dangers and tipping points — YouTube videos, sorted by theme.',
+      ['The series “Watching climate change” introduces YouTube and other videos by theme: the basics, climate mechanisms, dangers and underestimation, tipping points and the AMOC, and links to society and technology.', 'A good place to start if you’d rather hear scientists explain it in their own words.'],
+      ['YouTube', 'Scientists explain', 'By theme']],
+    ids: ['n2a240121e98d'], series: ['気候変動を観る（動画紹介）'], links: [], rel: ['tipping', 'whole'] },
+];
+
+/* ---- 表示 -------------------------------------------------------------------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let lang = 'en';
+try { const s = localStorage.getItem('cwm-lang'); if (s === 'en' || s === 'ja') lang = s; } catch (e) {}
+const qs = new URLSearchParams(location.search);
+if (qs.get('lang') === 'en' || qs.get('lang') === 'ja') lang = qs.get('lang');
+let DATA = [], BY = {}, UPDATED = '';
+const IDX = Object.fromEntries(IDEAS.map(x => [x.id, x]));
+const t = x => (lang === 'ja' ? x.ja : x.en);
+function fmtDate(d) { const [y, m, dd] = d.split('-'); return lang === 'ja' ? `${y}年${+m}月${+dd}日` : new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+
+// カードの記事：指定の記事（順番どおり）→ 連載の記事（連載の順）。表示言語の版があればそちら
+function articlesOf(x) {
+  const base = [];
+  (x.ids || []).forEach(id => BY[id] && base.push(BY[id]));
+  (x.series || []).forEach(s => DATA.filter(a => a.lang === 'ja' && a.series && a.series.ja === s).sort((p, q) => p.so - q.so).forEach(a => base.push(a)));
+  const seen = new Set(), out = [];
+  for (const a of base) {
+    const p = a.pair && BY[a.pair];
+    const v = a.lang === lang ? a : (p && p.lang === lang ? p : a);
+    if (!seen.has(v.id)) { seen.add(v.id); out.push(v); }
+  }
+  // 英語表示では、英語版のある記事を先に
+  if (lang === 'en') return [...out.filter(a => a.lang === 'en'), ...out.filter(a => a.lang !== 'en')];
+  return out;
+}
+function countLabel(x) {
+  const a = articlesOf(x), n = a.filter(v => v.lang === lang).length;
+  if (lang === 'ja') return `記事 ${a.length} 本`;
+  return n ? `${n} in English${a.length > n ? ` · ${a.length - n} in Japanese` : ''}` : `${a.length} in Japanese`;
+}
+function cardHTML(x) {
+  const [title, short] = t(x);
+  const c = `var(--c-${GROUPS[x.g] ? GROUPS[x.g].c : x.g})`;
+  if (x.big) return `<button class="card big" data-open="${x.id}" style="--c:${c}"><span class="ic" aria-hidden="true">${x.icon}</span><div><b>${esc(title)}</b><span class="s">${esc(short)}</span><span class="n">${countLabel(x)} →</span></div></button>`;
+  return `<button class="card" data-open="${x.id}" style="--c:${c}"><span class="ic" aria-hidden="true">${x.icon}</span><b>${esc(title)}</b><span class="s">${esc(short)}</span><span class="n">${countLabel(x)} →</span></button>`;
+}
+function render() {
+  const of = g => IDEAS.filter(x => x.g === g);
+  $('core').innerHTML = `<div class="grid">${cardHTML(IDX.whole)}</div>`;
+  $('basis').innerHTML = ['earth', 'people', 'know', 'cause', 'watch'].map(g => `<h3 class="grp" style="--c:var(--c-${g})">${esc(t(GROUPS[g]))}</h3><div class="grid">${of(g).map(cardHTML).join('')}</div>`).join('');
+  $('upd').textContent = UPDATED ? (lang === 'ja' ? `記事一覧の更新：${fmtDate(UPDATED)}` : `Article list updated ${fmtDate(UPDATED)}`) : '';
+}
+
+function openPanel(id, push) {
+  const x = IDX[id]; if (!x) return;
+  const [title, short, paras, terms] = t(x);
+  const grp = GROUPS[x.g] ? t(GROUPS[x.g]) : (lang === 'ja' ? 'はじめに' : 'Start here');
+  const arts = articlesOf(x), first = arts[0], rest = arts.slice(1);
+  const jaTag = a => (lang === 'en' && a.lang === 'ja' ? ' <span class="ja-only">· Japanese</span>' : '');
+  const item = a => `<li><a href="${a.url}" rel="noopener">${esc(a.title)}<small>${a.src === 'note' ? 'note' : 'Substack'} · ${fmtDate(a.date)}${jaTag(a)}</small></a></li>`;
+  const sLinks = (x.series || []).map(s => { const a = DATA.find(v => v.series && v.series.ja === s); const nm = a ? (lang === 'ja' ? a.series.ja : a.series.en) : s;
+    return `<a href="./?series=${encodeURIComponent(s)}&lang=${lang === 'ja' ? 'ja' : 'en'}">${lang === 'ja' ? `記事検索で「${esc(nm)}」をすべて見る` : `All of “${esc(nm)}” in the article search`} →</a>`; }).join('');
+  const ext = (x.links || []).map(l => `<a class="pri" href="${lang === 'ja' ? l[2] : l[3]}">${esc(lang === 'ja' ? l[0] : l[1])} ↗</a>`).join('');
+  const rel = (x.rel || []).filter(r => IDX[r]).map(r => `<button data-open="${r}">${IDX[r].icon} ${esc(t(IDX[r])[0])}</button>`).join('');
+  const c = `var(--c-${GROUPS[x.g] ? GROUPS[x.g].c : x.g})`;
+  $('panel').innerHTML = `<div class="pn" style="--c:${c}"><header><span class="ic" aria-hidden="true">${x.icon}</span><div class="g">${esc(grp)}</div><h2 id="pTitle">${esc(title)}</h2><button class="x" data-close aria-label="${lang === 'ja' ? '閉じる' : 'Close'}">×</button></header>
+    <div class="body">
+      <div class="desc">${paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      <div class="terms">${terms.map(w => `<span>${esc(w)}</span>`).join('')}</div>
+      ${first ? `<h4>${lang === 'ja' ? 'まず読む' : 'Read first'}</h4><a class="first" href="${first.url}" rel="noopener"><small>${first.src === 'note' ? 'note' : 'Substack'} · ${fmtDate(first.date)}${jaTag(first)}</small><b>${esc(first.title)}</b></a>` : ''}
+      ${rest.length ? `<h4>${lang === 'ja' ? `関連する記事（${rest.length}本）` : `More articles (${rest.length})`}</h4><ul class="alist">${rest.map(item).join('')}</ul>` : ''}
+      ${ext || sLinks ? `<div class="links">${ext}${sLinks}</div>` : ''}
+      ${rel ? `<h4>${lang === 'ja' ? 'つながる提案' : 'Related ideas'}</h4><div class="rel">${rel}</div>` : ''}
+    </div></div>`;
+  const d = $('panel');
+  if (!d.open) d.showModal();
+  d.querySelector('.body').scrollTop = 0;
+  if (push !== false) history.replaceState(null, '', '#' + id);
+}
+function closePanel() { const d = $('panel'); if (d.open) d.close(); }
+$('panel').addEventListener('close', () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
+$('panel').addEventListener('click', e => { if (e.target === $('panel')) closePanel(); });
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.className = l;
+  try { localStorage.setItem('cwm-lang', l); } catch (e) {}
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  const q = l === 'ja' ? '?lang=ja' : '';
+  document.querySelectorAll('a[data-home]').forEach(a => a.setAttribute('href', '../' + q));
+  document.querySelectorAll('a[data-keep]').forEach(a => a.setAttribute('href', (a.getAttribute('href').split('?')[0]) + q));
+  document.querySelectorAll('a[data-site]').forEach(a => a.setAttribute('href', a.getAttribute('href').split('?')[0] + q));
+  document.title = l === 'ja' ? '気候科学マップ — ClimateWatchMan' : 'Climate science map — ClimateWatchMan';
+  if (DATA.length) { render(); const id = $('panel').open && location.hash.slice(1); if (id) openPanel(id, false); }
+}
+
+document.addEventListener('click', e => {
+  const lb = e.target.closest('button[data-lang]'); if (lb) { setLang(lb.dataset.lang); return; }
+  const o = e.target.closest('[data-open]'); if (o) { openPanel(o.dataset.open); return; }
+  if (e.target.closest('[data-close]')) closePanel();
+});
+
+setLang(lang);
+fetch('data.json').then(r => r.json()).then(d => {
+  DATA = d.articles; UPDATED = d.updated;
+  DATA.forEach(a => (BY[a.id] = a));
+  render();
+  const id = location.hash.slice(1); if (IDX[id]) openPanel(id, false);
+}).catch(() => { $('core').innerHTML = '<p>Could not load the article list.</p>'; });
+</script>
+</body>
+</html>

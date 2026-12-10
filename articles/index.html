@@ -42,6 +42,10 @@
   .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.35; font-weight: 900; margin: 0 0 14px; }
   .hero p { color: #bdbab1; max-width: 680px; font-size: 15.5px; margin: 0; }
   .hero .stat { margin-top: 14px; font-size: 13px; color: #9d9a91; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tabs a { font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid #3a3d37; border-radius: 999px; padding: 4px 13px; color: #efece4; }
+  .tabs a[aria-current="page"] { background: #efece4; color: var(--dark); }
+  .tabs a:not([aria-current]):hover { border-color: #efece4; }
 
   section { padding: 34px 0 10px; }
   h2 { font-size: 20px; margin: 0 0 12px; font-weight: 900; }
@@ -166,6 +170,10 @@
     <h1 class="serif"><span class="ja">記事を探す</span><span class="en">Find an article</span></h1>
     <p><span class="ja">note（日本語）と Substack（英語）に書いてきた記事を、ここからまとめて探せます。テーマ・難しさ・シリーズで絞り込んだり、キーワードで検索したりできます。</span><span class="en">Everything written on note (Japanese) and Substack (English), in one place. Filter by theme, depth and series, or search by keyword.</span></p>
     <p class="stat" id="stat"></p>
+    <nav class="tabs">
+      <a href="./" data-keep aria-current="page">🔍 <span class="ja">記事を探す</span><span class="en">Find an article</span></a>
+      <a href="ideas.html" data-keep>🗺️ <span class="ja">提案マップ</span><span class="en">Proposals</span></a>
+    </nav>
   </div>
 </header>
 
@@ -435,6 +443,7 @@ function setLang(l) {
   try { localStorage.setItem('cwm-lang', l); } catch (e) {}
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   document.querySelectorAll('a[data-keeplang]').forEach(a => a.setAttribute('href', '../' + (l === 'ja' ? '?lang=ja' : '')));
+  document.querySelectorAll('a[data-keep]').forEach(a => a.setAttribute('href', a.getAttribute('href').split('?')[0] + (l === 'ja' ? '?lang=ja' : '')));
   document.title = l === 'ja' ? '記事を探す — ClimateWatchMan' : 'Find an article — ClimateWatchMan';
   st.alang = null; st.series = ''; st.shown = 30;
   if (DATA.length) render();
@@ -480,7 +489,16 @@ setLang(lang);
 fetch('data.json').then(r => r.json()).then(d => {
   DATA = d.articles; UPDATED = d.updated;
   DATA.forEach(a => (BY[a.id] = a));
+  // ?series=… で開いたときは、そのシリーズを第1回から表示（提案マップなどからのリンク）
+  const qsr = qs.get('series');
+  if (qsr && DATA.some(a => a.series && a.series.ja === qsr)) {
+    st.series = qsr; st.shown = 100;
+    // この言語の記事がないシリーズは、両方の言語で表示
+    if (!DATA.some(a => a.series && a.series.ja === qsr && a.lang === lang)) st.alang = 'all';
+    if (st.view === 'series') { try { st.view = localStorage.getItem('cwm-articles-list') === 'table' ? 'table' : 'cards'; } catch (e) { st.view = 'cards'; } }
+  }
   render();
+  if (st.series) setTimeout(() => $('find').scrollIntoView(), 50);
 }).catch(() => { $('results').innerHTML = '<div class="empty">Could not load the article list.</div>'; });
 </script>
 </body>

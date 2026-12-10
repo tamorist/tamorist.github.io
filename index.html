@@ -202,6 +202,7 @@
         <div class="links">
           <a href="https://x.com/ttmori">X<span>@ttmori</span></a>
           <a href="articles/" data-keeplang>🔍 Articles<span class="ja">全記事を探す</span><span class="en">search all posts</span></a>
+          <a href="articles/ideas.html" data-keeplang>🗺️ Proposals<span class="ja">提案マップ</span><span class="en">the ideas, card by card</span></a>
           <a href="https://note.com/ttmori">note<span class="ja">日本語の記事</span><span class="en">Japanese articles</span></a>
           <a href="https://substack.com/@ttmori">Substack<span class="ja">英語の記事</span><span class="en">English articles</span></a>
           <a href="https://github.com/tamorist">GitHub<span>tamorist</span></a>
@@ -325,7 +326,7 @@ function setLang(l) {
   try { localStorage.setItem('cwm-lang', l); } catch (e) {}
   if (window.cwmGuideApply) window.cwmGuideApply();
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
-  document.querySelectorAll('a[data-keeplang]').forEach(a => a.setAttribute('href', 'articles/' + (l === 'ja' ? '?lang=ja' : '')));
+  document.querySelectorAll('a[data-keeplang]').forEach(a => a.setAttribute('href', a.getAttribute('href').split('?')[0] + (l === 'ja' ? '?lang=ja' : '')));
   document.title = l === 'ja' ? 'ClimateWatchMan — 気候危機を理解し、止めるためのサイト集' : 'ClimateWatchMan — sites for understanding and stopping the climate crisis';
   render();
 }

@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en" class="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map of proposals — ClimateWatchMan</title>
+<meta name="author" content="Tatsuya Mori (@ttmori)">
+<meta name="description" content="The proposals in the ClimateWatchMan articles, as cards: the integrated plan Steering Within Limits and the ideas behind it. Click a card to see what it is and the articles about it. 提案マップ：記事で書いてきた提案をカードで一覧に。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Map of proposals — ClimateWatchMan">
+<meta property="og:description" content="The proposals from the articles, one card each: what they are, and where to read more.">
+<meta property="og:site_name" content="ClimateWatchMan">
+<meta property="og:url" content="https://tamorist.github.io/articles/ideas.html">
+<meta property="og:image" content="https://tamorist.github.io/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ttmori">
+<link rel="canonical" href="https://tamorist.github.io/articles/ideas.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23141614'/%3E%3Ccircle cx='10' cy='16' r='3.4' fill='%23e0634c'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23e5483b'/%3E%3Ccircle cx='22' cy='16' r='3.4' fill='%234f9a74'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f6f2ea; --bg2: #fffdf8; --bg3: #ece6da; --ink: #1d1f1c; --muted: #6b6a63; --faint: #d9d2c4; --dark: #141614; --acc: #1f6f78;
+    --c-core: #1f6f78; --c-eco: #b7791f; --c-fair: #b5473a; --c-demo: #3d5a98; --c-surv: #3f7d4e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.7; font-size: 16px;
+    font-family: Inter, "Noto Sans JP", -apple-system, "Hiragino Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+  html.ja body { font-family: "Noto Sans JP", -apple-system, "Hiragino Sans", sans-serif; }
+  html.ja .en, html.en .ja { display: none !important; }
+  .serif { font-family: "Noto Serif JP", Georgia, serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  a { color: inherit; }
+  .eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; font-weight: 700; }
+
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(246,242,234,.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--faint); }
+  .top .wrap { display: flex; align-items: center; gap: 12px; height: 52px; font-size: 13px; }
+  .brand { font-weight: 900; text-decoration: none; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+  .brand i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: -4px; }
+  .toplink { margin-left: auto; text-decoration: none; font-weight: 700; color: var(--acc); white-space: nowrap; }
+  .lang { display: flex; border: 1px solid var(--faint); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+  .lang button { font: inherit; font-size: 12px; background: transparent; color: var(--muted); border: 0; padding: 5px 10px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
+  @media (max-width: 480px) { .top .brand .nm { display: none; } }
+
+  .hero { background: var(--dark); color: #efece4; padding: 52px 0 40px; }
+  .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.35; font-weight: 900; margin: 0 0 14px; }
+  .hero p { color: #bdbab1; max-width: 700px; font-size: 15.5px; margin: 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .tabs a { font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid #3a3d37; border-radius: 999px; padding: 4px 13px; color: #efece4; }
+  .tabs a[aria-current="page"] { background: #efece4; color: var(--dark); }
+
+  section { padding: 34px 0 6px; }
+  h2 { font-size: 21px; margin: 0 0 6px; font-weight: 900; }
+  .lead { margin: 0 0 16px; color: #45463f; font-size: 15px; max-width: 760px; }
+  h3.grp { font-size: 14px; letter-spacing: .06em; margin: 22px 0 10px; display: flex; align-items: center; gap: 8px; }
+  h3.grp::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+
+  /* 統合案：3つの柱 */
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pillars .pillar:first-child { grid-column: 1 / -1; }
+  .pillar { background: #e7f1ef; border: 1px solid #b9d8d4; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .pillar > b { font-size: 13px; color: var(--c-core); letter-spacing: .04em; padding: 0 4px; }
+  .pillar .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; }
+  @media (max-width: 760px) { .pillars { grid-template-columns: 1fr; } }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .card { --c: var(--c-core); font: inherit; text-align: left; color: inherit; cursor: pointer; background: var(--bg2); border: 1px solid var(--faint); border-top: 4px solid var(--c); border-radius: 14px; padding: 13px 14px 12px; display: flex; flex-direction: column; gap: 4px; transition: transform .12s, box-shadow .12s, border-color .12s; }
+  .card:hover, .card:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20,22,20,.08); border-color: var(--c); outline: none; }
+  .card .ic { font-size: 24px; line-height: 1.2; }
+  .card b { font-size: 15.5px; line-height: 1.45; }
+  .card .s { font-size: 13px; color: #4f504a; line-height: 1.55; }
+  .card .n { margin-top: auto; padding-top: 4px; font-size: 12px; color: var(--c); font-weight: 700; }
+  .card.big { grid-column: 1 / -1; flex-direction: row; gap: 14px; align-items: center; border-top-width: 1px; border-left: 6px solid var(--c); }
+  .card.big .ic { font-size: 34px; }
+  .card.big b { font-size: 18px; }
+  .card.big > div { display: flex; flex-direction: column; gap: 2px; }
+  .basis { margin: 14px 0 0; padding: 12px 14px; background: var(--bg3); border-radius: 12px; font-size: 13.5px; color: #45463f; }
+
+  /* 詳細パネル */
+  dialog { border: 0; padding: 0; border-radius: 18px; width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 40px); background: var(--bg2); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  dialog::backdrop { background: rgba(20,22,20,.55); }
+  .pn { display: flex; flex-direction: column; max-height: calc(100vh - 40px); }
+  .pn header { padding: 18px 20px 12px; border-top: 6px solid var(--c); border-radius: 18px 18px 0 0; position: relative; }
+  .pn header .ic { font-size: 30px; }
+  .pn header h2 { font-size: 21px; margin: 2px 40px 2px 0; line-height: 1.4; }
+  .pn header .g { font-size: 12px; font-weight: 800; color: var(--c); letter-spacing: .06em; }
+  .pn .x { position: absolute; right: 12px; top: 14px; font: inherit; font-size: 22px; line-height: 1; background: var(--bg3); border: 0; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; color: var(--ink); }
+  .pn .body { padding: 0 20px 20px; overflow-y: auto; }
+  .pn .desc p { margin: 0 0 10px; font-size: 15px; }
+  .terms { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+  .terms span { font-size: 12.5px; border: 1px solid var(--faint); border-radius: 999px; padding: 1px 10px; background: var(--bg); }
+  .pn h4 { font-size: 13px; letter-spacing: .06em; color: var(--muted); margin: 16px 0 8px; }
+  .first { display: block; text-decoration: none; background: #fff; border: 1px solid var(--c); border-left: 5px solid var(--c); border-radius: 10px; padding: 10px 12px; }
+  .first small { display: block; font-size: 11.5px; font-weight: 800; color: var(--c); }
+  .first b { font-size: 15px; line-height: 1.5; }
+  .first:hover b { text-decoration: underline; }
+  .alist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--faint); border-radius: 10px; background: #fff; }
+  .alist li { border-top: 1px solid #efe9de; }
+  .alist li:first-child { border-top: 0; }
+  .alist a { display: block; padding: 7px 12px; text-decoration: none; font-size: 14px; line-height: 1.5; }
+  .alist a:hover { background: #fbf7ee; }
+  .alist a small { display: block; font-size: 11.5px; color: var(--muted); }
+  .alist .ja-only { color: #9b3a24; font-weight: 700; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .links a, .links button { font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid var(--faint); background: var(--bg); border-radius: 999px; padding: 4px 12px; cursor: pointer; color: var(--ink); }
+  .links a.pri { background: var(--c); border-color: var(--c); color: #fff; }
+  .links a:hover, .links button:hover { border-color: var(--ink); }
+  .links a.pri:hover { filter: brightness(1.08); }
+  .rel { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rel button { font: inherit; font-size: 13px; border: 1px solid var(--faint); background: var(--bg); border-radius: 10px; padding: 4px 10px; cursor: pointer; color: var(--ink); }
+  .rel button:hover { border-color: var(--ink); }
+  @media (max-width: 560px) {
+    dialog { width: 100vw; max-width: 100vw; max-height: 92vh; margin: auto 0 0; border-radius: 18px 18px 0 0; }
+    .pn { max-height: 92vh; }
+  }
+
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 26px; }
+  footer { margin-top: 40px; padding: 28px 0 44px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--faint); }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="../" data-home><span aria-hidden="true"><i style="background:#c75c1a"></i> <i style="background:#d23c2f"></i> <i style="background:#4f9a74"></i></span><span class="nm">ClimateWatchMan</span></a>
+    <a class="toplink" href="./" data-keep>🔍 <span class="ja">記事を探す</span><span class="en">Articles</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="ja">日本語</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#807d75"><a href="../" data-home style="text-decoration:none">ClimateWatchMan</a> / <a href="./" data-keep style="text-decoration:none"><span class="ja">記事</span><span class="en">Articles</span></a> / <span class="ja">提案マップ</span><span class="en">Proposals</span></p>
+    <h1 class="serif"><span class="ja">提案マップ</span><span class="en">A map of the proposals</span></h1>
+    <p><span class="ja">気候危機を止めるために、記事で書いてきた提案をカードにしました。カードを押すと、その提案の短い説明と、読むべき記事が開きます。</span><span class="en">The proposals written up in the articles, one card each. Click a card for a short explanation and the articles to read.</span></p>
+    <nav class="tabs">
+      <a href="./" data-keep>🔍 <span class="ja">記事を探す</span><span class="en">Find an article</span></a>
+      <a href="ideas.html" data-keep aria-current="page">🗺️ <span class="ja">提案マップ</span><span class="en">Proposals</span></a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2><span class="ja">いまの統合案：限界の内側で、舵を取る</span><span class="en">The integrated plan: Steering Within Limits</span></h2>
+    <p class="lead"><span class="ja">これまでの構想をまとめた、いちばん新しい提案です。「何を」「誰が」「どのように」の3つの提案で、ひとつのパッケージになっています。</span><span class="en">The latest proposal, bringing the earlier ideas together. Three proposals — what, who and how — work as one package.</span></p>
+    <div id="core"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="ja">提案の土台にある考え方</span><span class="en">The thinking behind the proposal</span></h2>
+    <p class="lead"><span class="ja">統合案のもとになった構想を、連載ごとにまとめました。それぞれの問題を深く掘り下げています。いまの設計と数値は、統合案の記事と提案サイトにあります。</span><span class="en">The ideas the integrated plan grew from, one series each. They go deep into each problem. The current design and figures are in the integrated plan’s articles and on the proposal site.</span></p>
+    <div id="basis"></div>
+    <p class="note"><span class="ja">カードの説明は、各連載のTop記事などをもとにした要約です。制度の名前・比率・数値は、提案の「一例」です。</span><span class="en">Card texts summarise each series’ top article and related posts. Names, ratios and figures in the proposals are illustrative.</span> <span id="upd"></span></p>
+  </div>
+</section>
+
+<dialog id="panel" aria-labelledby="pTitle"></dialog>
+
+<footer>
+  <div class="wrap">
+    <a href="../" data-home><span class="ja">← ClimateWatchMan（すべてのサイト）</span><span class="en">← ClimateWatchMan (all sites)</span></a> ·
+    <a href="./" data-keep><span class="ja">記事を探す</span><span class="en">Find an article</span></a> ·
+    <a href="../rewrite/" data-site><span class="ja">ルールを書き換える</span><span class="en">Rewrite the Rules</span></a> ·
+    note：<a href="https://note.com/ttmori/n/n74c998c7c110"><span class="ja">目次</span><span class="en">index</span></a> · Substack：<a href="https://ttmori.substack.com/p/welcome"><span class="ja">目次</span><span class="en">index</span></a>
+  </div>
+</footer>
+
+<script>
+const GOATCOUNTER_CODE = 'climatewatchman';
+(function () {
+  if (!GOATCOUNTER_CODE || !/\.github\.io$/.test(location.hostname)) return;
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
+  document.head.appendChild(s);
+})();
+
+/* ---- 提案カードの定義 ----------------------------------------------------------
+   ids:     読む記事（note の記事キー。英語版は data.json の pair から自動で探す）。先頭が「まず読む」
+   series:  連載ごと加える（data.json のシリーズ名・日本語）
+   rel:     関連カードの id
+   links:   外部リンク [ja, en, url(ja), url(en)]                                        */
+const GROUPS = {
+  what: { c: 'core', ja: '何を：Planetary OS（新しいルール）', en: 'What: Planetary OS (the new rules)' },
+  who:  { c: 'core', ja: '誰が', en: 'Who' },
+  how:  { c: 'core', ja: 'どのように', en: 'How' },
+  eco:  { c: 'eco',  ja: '経済のルールを組み直す', en: 'Rebuilding the rules of the economy' },
+  fair: { c: 'fair', ja: '公正と負担の分け方', en: 'Fairness and who pays' },
+  demo: { c: 'demo', ja: '民主主義と意思決定', en: 'Democracy and decisions' },
+  surv: { c: 'surv', ja: '適応と生存', en: 'Adaptation and survival' },
+};
+const SITE = [['提案を1ページで（ルールを書き換える）', 'The plan on one page (Rewrite the Rules)', '../rewrite/?lang=ja', '../rewrite/'],
+              ['提案サイト（限界の内側で、舵を取る）', 'Proposal site (Steering Within Limits)', '../steering/ja/', '../steering/']];
+const IDEAS = [
+  { id: 'whole', g: 'core', big: true, icon: '🧭',
+    ja: ['限界の内側で、舵を取る（全体像）', '減らすほど得をするようにルールを書き換え、簡単には覆せない場所に置く。3つの提案でひとつのパッケージです。',
+      ['気候対策が進まないのは、努力が足りないからではありません。経済と政治のルールが、個人にも企業にも国にも「減らすと損をする」形になっているからです。', 'この提案は、そのルールを書き換えます。何を（Planetary OS：新しいルール）、誰が（Youth GCC：担い手）、どのように（市民意思プラットフォーム：決定に届ける回路）の3つで、ひとつのパッケージです。目標は、温暖化を2℃を確実に下回る水準に抑えることです。'],
+      ['3つの提案', 'Planetary OS', 'Youth GCC', '市民意思プラットフォーム', '2℃を確実に下回る']],
+    en: ['Steering Within Limits (the whole idea)', 'Rewrite the rules so that reducing pays, and put them where they are hard to undo. Three proposals in one package.',
+      ['Climate action stalls not for lack of effort, but because the rules of the economy and of politics make reducing a losing move for people, firms and countries alike.', 'This proposal rewrites those rules, in three parts that work as one: what (Planetary OS, the new rules), who (Youth GCC, the carriers) and how (the Global Citizen Will Platform, the channel to decisions). The target is to keep warming well below 2°C.'],
+      ['Three proposals', 'Planetary OS', 'Youth GCC', 'Citizen Will Platform', 'Well below 2°C']],
+    ids: ['n3fb7e83e75a6', 'nb4f039ca5c0f', 'nc80deb2a6308', 'n093d06d64e79', 'n00c49a800c31', 'nf4d1edd6c44a', 'n5e9395aa8df7'],
+    links: SITE, rel: ['sas', 'gcc', 'platform'] },
+
+  { id: 'sas', g: 'what', icon: '🔒',
+    ja: ['一方向だけの上限（SAS）', '化石燃料の上限を毎年自動で引き下げる。早めることはできても、ゆるめることはできない。',
+      ['化石燃料に、採掘・輸入の段階（上流）で上限をかけます。生産者と輸入者は排出枠を競売で買い、その価格が経済全体に伝わります。', '上限は残りの炭素予算から決まるペースで毎年下がり、動く向きは一方向だけです。技術が早く進めば早く絞れますが、ゆるめることはできません。「来年に先送り」という選択肢をなくす装置です。'],
+      ['上流での上限', '競売', '炭素予算', '先送りの防止']],
+    en: ['A cap that moves one way (SAS)', 'Cap fossil fuels upstream and lower the cap automatically each year. It can tighten faster, never loosen.',
+      ['Fossil fuels are capped upstream, at the mine, the well and the port of import. Producers and importers buy allowances at auction, and the price flows through the whole economy.', 'The cap falls every year at a pace derived from the remaining carbon budget, and moves in one direction only: it can tighten faster when clean technology arrives sooner, but never loosen. It removes the option of “postponing it to next year”.'],
+      ['Upstream cap', 'Auctions', 'Carbon budget', 'No postponing']],
+    ids: ['ncdf3f11504d1', 'n5e9395aa8df7'], links: SITE, rel: ['dividend', 'key', 'club'] },
+
+  { id: 'dividend', g: 'what', icon: '💴',
+    ja: ['市民への還元（市民配当）', '上限から生まれたお金を、政府ではなく市民に直接返す。使う量が少ない人ほど、手元に残る。',
+      ['競売の収入は、一般財源にはしません。一例では、90%を市民に直接返します（60%は全員に同額、40%は使う量が少ない人に多めに）。残り10%は、化石燃料に頼る働く人と地域の「公正な移行」に使います。', '化石燃料の消費は所得とともに急に増えるので、多くの人は受け取る額のほうが多くなります。「我慢」ではなく「得」で動く設計です。上限が配当を生むので、世論が上限を守る側に回ります。'],
+      ['90%を市民へ', '60%同額・40%充足型', '公正な移行', '多数派保証']],
+    en: ['Money back to citizens (Citizen Dividend)', 'Return the money the cap raises straight to citizens, not the state. The less you use, the more you keep.',
+      ['Auction revenue is not general tax income. In the illustration, 90% goes straight back to citizens (60% in equal shares, 40% weighted toward people who use less); the other 10% funds a just transition for fossil-dependent workers and regions.', 'Because fossil use rises steeply with income, most people receive more than they pay. People act out of gain, not sacrifice — and since the dividend comes from the cap, public opinion has a reason to defend it.'],
+      ['90% to citizens', '60% equal · 40% sufficiency', 'Just transition', 'Majority-benefit rule']],
+    ids: ['n84695650a13b'], links: SITE, rel: ['sas', 'bei', 'sir'] },
+
+  { id: 'bei', g: 'what', icon: '🏦',
+    ja: ['過去の受益者の負担（BEI）と移行基金（PTE）', '大気中のCO₂を積み上げた時代に最も得をした人たちに、薄く広く負担してもらう。',
+      ['大気中のCO₂は何世代もかけて積み上がり、その恩恵は平等に分けられてはいません。BEI（受益格差内包化）は、非常に大きな資産と大企業の利益に薄く広く課す負担で、負担が「今の普通の家庭」だけにかからないようにします。', '集めたお金は長期の基金（PTE：地球移行基金）に入れ、代替技術への投資、途上国のクリーンエネルギーの資金コストを下げる保証、生態系の回復、立ち上げ期の配当の上乗せに使います。'],
+      ['BEI', 'PTE', '過去の受益', 'ストックへの負担']],
+    en: ['A share from past winners (BEI) and the transition fund (PTE)', 'Ask those who gained most while the CO₂ stock built up to carry part of it, through a thin, broad levy.',
+      ['The CO₂ in the atmosphere built up over generations, and the gains were not evenly shared. BEI (Benefit Equity Internalization) is a thin, broad levy on very large concentrations of wealth and corporate profits, so the cost no longer falls only on today’s ordinary households.', 'The proceeds go into a long-term fund, the Planetary Transition Endowment (PTE), which invests in alternatives, guarantees clean-energy finance in developing countries, funds ecosystem restoration and, at launch, tops up the dividend.'],
+      ['BEI', 'PTE', 'Past beneficiaries', 'A levy on stocks']],
+    ids: ['n5e9395aa8df7'], links: SITE, rel: ['bei-icd', 'ggc', 'dirty'] },
+
+  { id: 'key', g: 'what', icon: '🗝️',
+    ja: ['二重の鍵と、将来世代の声', 'ルールをゆるめるには、科学の根拠と、くじ引きで選ばれた市民会議の大多数の承認の両方が要る。',
+      ['未来を守るルールは、あとから弱められがちです。そこで、ルールの変更には「2つの鍵」を同時に求めます。科学的な根拠と、くじ引きで選ばれた市民会議の大多数（例：4分の3）の承認です。専門家も政治家も、単独では上限をゆるめられません。', 'まだ投票できない世代の声を意思決定に組み込む工夫（未来代表議会、仮想の将来市民、くじ引きで選ぶ世界市民会議など）も、この考え方の一部です。'],
+      ['二重の鍵', 'くじ引き（抽選）', '市民会議', '将来世代']],
+    en: ['A double key, and a voice for future generations', 'Loosening the rules needs both a scientific case and a large majority of a citizens’ assembly chosen by lot.',
+      ['Rules that protect the future are easy to weaken later. So changing them needs two keys at once: a scientific justification, and approval by a large majority (say three-quarters) of a citizens’ assembly selected by lot. Neither experts nor politicians can loosen the cap alone.', 'Ways of building the voice of people who cannot yet vote into decisions — a future-representatives chamber, virtual future citizens, a world citizens’ assembly chosen by lot — are part of the same idea.'],
+      ['Double key', 'Sortition', 'Citizens’ assembly', 'Future generations']],
+    ids: ['n0127d9ee04c9', 'n5e9395aa8df7'], links: SITE, rel: ['sas', 'gcc', 'risk'] },
+
+  { id: 'club', g: 'what', icon: '🌐',
+    ja: ['参加すると得をするクラブ', '世界政府を待たず、意欲のある国と都市から始める。入れば得、入らなければ損。',
+      ['200か国近い合意を待つのは現実的ではありません。そこで、意欲のある国や都市の「クラブ」から始めます。加盟国は、エネルギー安全保障、投資の保証、市場へのアクセス、住民への配当を得ます。', '加盟していない国からの輸入には国境炭素調整をかけ、ただ乗りの得をなくします。加盟国が増えるほど削減のペースが上がる仕組みで、主権を手放す必要はありません。'],
+      ['気候クラブ', '国境炭素調整', '世界政府なし', '主権を保つ']],
+    en: ['A club worth joining', 'Start with willing countries and cities, not a world government. Joining pays; staying out costs.',
+      ['A deal among nearly 200 countries is not a realistic starting point. So Planetary OS starts with a club of willing countries and cities. Members gain energy security, guaranteed investment, market access and dividends for their residents.', 'A carbon border adjustment applies the same carbon cost to imports from outside, removing the gain from free-riding. Ambition rises as membership grows, and no country gives up sovereignty.'],
+      ['Climate club', 'Border adjustment', 'No world government', 'Sovereignty kept']],
+    ids: ['n687934699ad7'], links: SITE, rel: ['sas', 'ggc'] },
+
+  { id: 'gcc', g: 'who', icon: '🧑‍🤝‍🧑',
+    ja: ['若者主導の地球市民会議（Youth GCC）', '国家と並ぶ「世界市民の政治の回路」。若者が運営し、くじ引きで選ばれた全世代の市民が熟議する。',
+      ['いま、国境を越えて未来のために発言する主体はいません。Youth GCC は政府ではなく、国連に代わるものでもありません。国家間の政治と並ぶ、もう一つの政治の回路をつくります。', '若者の評議会が議題を決め、くじ引きで選ばれた全世代の市民会議が熟議し、専門家は「ひとつの正解」ではなく複数の選択肢を示します。強制する力はもたず、政府や国際機関に公の場での応答を求めます。'],
+      ['Youth GCC', '世界市民会議', 'くじ引き', '世界市民ガバナンス憲章']],
+    en: ['A youth-led Global Citizens’ Congress (Youth GCC)', 'A second circuit of politics alongside nation states: run by young people, deliberated by citizens of all ages chosen by lot.',
+      ['No one speaks for the future across borders. The Youth GCC is not a government and does not replace the UN. It builds a second political circuit alongside inter-state politics.', 'A youth council sets the agenda, a world citizens’ assembly chosen by lot from all generations deliberates, and experts set out several options rather than one “right answer”. It cannot compel; it asks governments and international bodies to respond in public.'],
+      ['Youth GCC', 'World Citizens’ Assembly', 'Sortition', 'Governance Charter']],
+    ids: ['n04fd16dd82df', 'n2d81af907543', 'ndd3b106dbf1c', 'n2dd8b9dc3fbc', 'n6077844d5f84'], links: SITE, rel: ['congress', 'platform', 'key'] },
+
+  { id: 'platform', g: 'how', icon: '📡',
+    ja: ['市民意思プラットフォーム', 'ばらばらの運動をつなぎ、支持を見える形にして、決定に届ける。',
+      ['多くの人がすでに声を上げていますが、運動はばらばらで、国ごとの議題の中にとどまっています。このプラットフォームは、既存の運動と競わずに束ねる、共有のオープンな基盤です。', '検証された支持を、残りの炭素予算などの指標と並べて見せ、国際交渉・訴訟・選挙・市場の4つの回路で決定に届けます。政治に問うのは「動いてください」ではなく、「このしくみに接続しますか？」です。'],
+      ['運動の連携', '見える支持', '4つの回路', '請願から実装へ']],
+    en: ['The Global Citizen Will Platform', 'Federate scattered movements, make support visible, and connect it to decisions.',
+      ['Millions already act, but their efforts are fragmented and mostly stay inside national agendas. The platform is shared, open infrastructure that federates existing movements rather than competing with them.', 'It shows verified support alongside indicators such as the remaining carbon budget, and carries it to decisions through four lawful channels: multilateral, legal, electoral and markets. Its question to politics is not “please act” but “will you connect to this system?”'],
+      ['Federating movements', 'Visible support', 'Four channels', 'From petition to implementation']],
+    ids: ['n036203038185'], links: SITE, rel: ['gcc', 'info', 'dirty'] },
+
+  /* ---- 提案の土台にある考え方 ---- */
+  { id: 'sir', g: 'eco', icon: '♻️',
+    ja: ['S.I.R.とデュアルバリュー経済', '「減らすこと」に価値を与える経済ルールと、お金だけに頼らない価値の仕組み。',
+      ['連載「脱成長の経済案」の中心は、S.I.R.（Shrinkage-Incentive Regime）という、消費や資源利用を減らす行為そのものに価値を与える経済ルールです。', 'お金だけに頼らない価値（時間や地域の価値）を組み込んだデュアルバリュー経済、個人スコアの公正な測り方、市民参加の実証プロジェクト、縮小を前提とした都市のOSまでを扱っています。'],
+      ['S.I.R.', 'デュアルバリュー経済', '縮小の価値化', '地球通貨']],
+    en: ['S.I.R. and the dual-value economy', 'Economic rules that give value to reducing, and a value system that does not rest on money alone.',
+      ['At the heart of the series “A degrowth economy” is S.I.R. (Shrinkage-Incentive Regime): rules that give value to the act of using less.', 'It covers a dual-value economy that counts non-monetary value such as time and community, fair ways to measure individual scores, citizen-led pilot projects, and city “operating systems” designed for shrinking.'],
+      ['S.I.R.', 'Dual-value economy', 'Valuing reduction', 'Earth currency']],
+    series: ['脱成長の経済案'], rel: ['dividend', 'design'] },
+
+  { id: 'design', g: 'eco', icon: '⚙️',
+    ja: ['設計モデル型経済', '経済を「自然現象」ではなく、設計し、検証できるシステムとして扱う。',
+      ['連載「脱成長の実装論」は、脱成長を思想やスローガンではなく、実際に設計し、動かし、検証できる経済システムとして捉え直します。', '経済のルールを透明に書き、民主主義の意思を入力として自動で調整させる「設計モデル型経済」は可能か。移行のロードマップや、5年後・20年後の社会の姿まで描いています。'],
+      ['設計モデル型経済', '脱成長の実装', '移行ロードマップ']],
+    en: ['A designed-model economy', 'Treat the economy not as a force of nature but as a system that can be designed and tested.',
+      ['The series “Implementing degrowth” treats degrowth not as a slogan but as an economic system that can be designed, run and tested.', 'Can an economy whose rules are written transparently, taking democratic will as its input and adjusting automatically, actually work? It goes as far as a transition roadmap and pictures of society five and twenty years on.'],
+      ['Designed-model economy', 'Degrowth in practice', 'Transition roadmap']],
+    ids: ['n5c7c99c2537d'], series: ['脱成長の実装論'], rel: ['sir', 'cage'] },
+
+  { id: 'cage', g: 'eco', icon: '🧱',
+    ja: ['外部性の檻', '「外部性」は計算ミスではなく、コストを未来や環境に押しつける設計。経済OSをデバッグする。',
+      ['連載「外部性の檻」は、環境や将来世代に押しつけられたコスト（外部性）を、単なる市場の失敗ではなく、利益を守るための「設計」として読み解きます。', '資本主義そのものを壊すのではなく、物理法則を無視した経済のOSを直すこと。なぜ知性やエリートがその再設計を拒むのかを掘り下げる、問題の捉え直しの連載です。'],
+      ['外部性', '経済OS', '再設計']],
+    en: ['The cage of externalities', 'Externalities are not an accounting slip but a design that dumps costs on the future and the planet. Debug the economic OS.',
+      ['The series “The cage of externalities” reads the costs pushed onto nature and future generations not as a market failure but as a design that protects profits.', 'The aim is not to smash capitalism but to fix an economic operating system that ignores physics — and to ask why intellectual elites resist redesigning it.'],
+      ['Externalities', 'Economic OS', 'Redesign']],
+    series: ['外部性の檻'], rel: ['design', 'court'] },
+
+  { id: 'bei-icd', g: 'fair', icon: '⚖️',
+    ja: ['BEIとICD：過去の恩恵を未来へ返す', '気候の不公正の根にある「受益の偏り」を、新しい財源の仕組みで正す。',
+      ['連載「気候不公正の解決」は、気候危機の背後にある、歴史的に偏ってきた受益の構造（誰が恩恵を受け、誰が被害を受けるのか）から出発します。', 'BEI（受益格差内包化）とICD（世代間気候配当）という財源の枠組み、それをもとにした「世界再生ファンド」の試算、地球未来会計や未来世代の代理AIまで、新しい社会契約を構想します。統合案のBEIの原型です。'],
+      ['BEI', 'ICD', '世界再生ファンド', '新しい社会契約']],
+    en: ['BEI and ICD: returning past gains to the future', 'Correct the skewed distribution of benefits at the root of climate injustice, through new funding mechanisms.',
+      ['The series “Resolving climate injustice” starts from the historically skewed structure of benefit behind the climate crisis: who gained, and who is harmed.', 'It sets out BEI (Benefit Equity Internalization) and ICD (Intergenerational Climate Dividend), estimates a “world regeneration fund” built on them, and sketches future-generation accounting and proxies — a new social contract. It is the origin of BEI in the integrated plan.'],
+      ['BEI', 'ICD', 'Regeneration fund', 'New social contract']],
+    series: ['気候不公正の解決'], rel: ['bei', 'ggc', 'dirty'] },
+
+  { id: 'ggc', g: 'fair', icon: '🤝',
+    ja: ['BEI・GISF・GGCによる国際協力', 'パリ協定を補う「第二の柱」。BEIの資金で、途上国を含む脱炭素投資と国際協力を動かす。',
+      ['連載「脱炭素の国際協力案」は、排出削減の直接行動に加えて、投資の基盤や民主的な監視といった「制度の柱」が必要だと考えます。', 'BEI基金、GISF（国際インフラ・持続可能性基金）、GGC（グローバル・グリーン・コンソーシアム）の3つを軸に、先進国と途上国がなぜ参加するのか、実務でどう働くのかを検証し、グリーン経済圏（GGE）の政策提案書にまとめています。'],
+      ['BEI基金', 'GISF', 'GGC', 'グリーン経済圏']],
+    en: ['International cooperation through BEI, GISF and GGC', 'A “second pillar” alongside the Paris Agreement: BEI money driving decarbonisation investment and cooperation, including in developing countries.',
+      ['The series “International decarbonisation cooperation” argues that direct emission cuts need institutional pillars too: a trustworthy investment base and democratic monitoring.', 'Built around a BEI fund, GISF (Global Infrastructure & Sustainability Fund) and GGC (Global Green Consortium), it tests why rich and poor countries would join and how it would work in practice, ending in a Green Economic Zone policy paper.'],
+      ['BEI fund', 'GISF', 'GGC', 'Green Economic Zone']],
+    series: ['脱炭素の国際協力案'], rel: ['bei-icd', 'club', 'bei'] },
+
+  { id: 'dirty', g: 'fair', icon: '💰',
+    ja: ['富裕層の排出とダーティアセット課税', '排出の約半分は所得上位10%から。世界で進む富裕層課税の動きに、日本から参加する。',
+      ['連載「気候正義への行動」は、世界のCO₂排出の約半分を所得上位10%が出しているというデータから出発し、効果的な対策がなぜ実行されないのかを整理します。', '国連やG20で進む富裕層課税の動きに個人が参加する方法、国内団体との連携、そして消費ではなく資産（ダーティアセット）に課税する理由と、その実現性を扱っています。'],
+      ['上位10%', '富裕層課税', 'ダーティアセット', '気候正義']],
+    en: ['Rich emitters and a dirty-asset tax', 'Roughly half of emissions come from the top 10% by income. Join the global push for taxing the very rich.',
+      ['The series “Acting for climate justice” starts from the finding that the top 10% by income emit about half of global CO₂, and asks why effective measures are not taken.', 'It shows how individuals can join the push for wealth taxes at the UN and the G20, how to work with groups in Japan, and why to tax assets (“dirty assets”) rather than consumption — and whether that can happen.'],
+      ['Top 10%', 'Wealth tax', 'Dirty assets', 'Climate justice']],
+    series: ['気候正義への行動'], rel: ['bei', 'bei-icd', 'platform'] },
+
+  { id: 'congress', g: 'demo', icon: '🏛️',
+    ja: ['地球市民会議', '気候危機もAGIも、同じ制度の限界から生まれた問題。若者主導で、国家の外側から未来を設計する。',
+      ['連載「地球市民会議の提案」は、気候危機、AGI（汎用人工知能）、格差、地政学的な不安定を、20世紀型の制度の限界から生まれた同じ構造の問題として捉えます。', 'そのうえで、若者主導のグローバルな意思形成の枠組み「地球市民会議」を提案します。AI（Grok）との対話から生まれた構想で、統合案の Youth GCC の原型です。'],
+      ['地球市民会議', '世代間の不公正', 'AGI', '若者主導']],
+    en: ['A Global Citizens’ Congress', 'The climate crisis and AGI stem from the same institutional limits. Design the future from outside the nation state, led by the young.',
+      ['The series “A proposal for a Global Citizens’ Congress” treats the climate crisis, AGI, inequality and geopolitical instability as problems of the same structure, born of the limits of 20th-century institutions.', 'It proposes a youth-led framework for forming global will. The idea grew out of a dialogue with an AI (Grok) and is the origin of the Youth GCC in the integrated plan.'],
+      ['Global Citizens’ Congress', 'Intergenerational injustice', 'AGI', 'Youth-led']],
+    series: ['地球市民会議'], rel: ['gcc', 'info'] },
+
+  { id: 'info', g: 'demo', icon: '📚',
+    ja: ['知の公共循環（民主主義の情報改革）', '民主主義が機能しないのは、制度ではなく「知の循環」の問題。気候から始める、知の公共インフラ。',
+      ['連載「民主主義の情報改革」は、民主主義の機能不全の原因を、制度や理念ではなく、市民に届く情報と知の循環が社会の複雑さに追いついていないことに見ます。', '専門知の独占とポピュリズムの関係、民主主義が権威主義を上回り得る理由を考え、気候変動を起点に「知の公共インフラ」をどう制度として実装するかを提案しています。'],
+      ['知の公共循環', '専門知と市民', 'ポピュリズム', '民主主義2.0']],
+    en: ['Public circulation of knowledge (information reform for democracy)', 'Democracy falters not because of its institutions but because knowledge no longer circulates. A public knowledge infrastructure, starting with climate.',
+      ['The series “Information reform for democracy” locates the malfunction of democracy not in its institutions or ideals but in information and knowledge that no longer keep up with the complexity of society.', 'It looks at expert monopoly and populism, at why democracy can still out-perform authoritarianism, and at how to build a public knowledge infrastructure, starting from climate change.'],
+      ['Knowledge circulation', 'Experts and citizens', 'Populism', 'Democracy 2.0']],
+    series: ['民主主義の情報改革'], rel: ['platform', 'risk', 'congress'] },
+
+  { id: 'risk', g: 'demo', icon: '🔭',
+    ja: ['民主的リスクガバナンス', '未来を当てることより、外れた未来を生き抜く力を。科学・政治・市民が互いに点検し合う。',
+      ['連載「気候モデルを超えて」は、科学的な予測モデルが社会を「安心の物語」で包み、不確実性を見えにくくしてきたと考えます。', 'そのうえで、科学・政治・市民が互いに点検し合う「民主的リスクガバナンス」を提案し、政策ブリーフとホワイトペーパーにまとめています。'],
+      ['不確実性', 'リスクガバナンス', '市民のレビュー']],
+    en: ['Democratic risk governance', 'Not predicting the future, but being able to live through the one we did not predict. Science, politics and citizens checking one another.',
+      ['The series “Beyond climate models” argues that predictive models have wrapped society in a reassuring story and hidden uncertainty from view.', 'It proposes democratic risk governance, in which science, politics and citizens audit one another, and sets it out as a policy brief and a white paper.'],
+      ['Uncertainty', 'Risk governance', 'Citizen review']],
+    series: ['気候モデルを超えて'], rel: ['key', 'info', 'resilience'] },
+
+  { id: 'court', g: 'demo', icon: '🔨',
+    ja: ['気候裁判所から地球OSへ', '「気候を誰が裁き、決めるのか」という問いから、データでつながる「地球OS」へ。',
+      ['連載「気候裁判所から地球OSへ」は、国の法律や国際交渉、企業の自主努力では地球規模の外部性を制御できない現実から、「気候裁判所」の必要性を問います。', '議論はやがて、国家・企業・市民・市場・データを循環的につなぐ「地球OS（Planetary OS）」の構想へ進みます。統合案の Planetary OS の原型にあたる連載です。'],
+      ['気候裁判所', 'データ基盤', '地球OS', '外部性の内部化']],
+    en: ['From climate courts to a planetary OS', 'From “who should judge and decide on climate?” to a planetary operating system connected by data.',
+      ['The series “From climate courts to a planetary OS” starts from the fact that national law, international talks and voluntary corporate effort cannot control planet-scale externalities, and asks whether we need a climate court.', 'The argument moves on to a “planetary OS” that links states, firms, citizens, markets and data in a loop — the origin of Planetary OS in the integrated plan.'],
+      ['Climate court', 'Data infrastructure', 'Planetary OS', 'Pricing externalities']],
+    series: ['気候裁判所から地球OSへ'], rel: ['whole', 'cage'] },
+
+  { id: 'resilience', g: 'surv', icon: '🛡️',
+    ja: ['DRA（レジリエンス共同体）', '物理的な限界を直視し、弱点の公開を「改善への投資機会」に変える。緩和と適応を一体に。',
+      ['連載「生存の再設計」は、陸の気温上昇は世界平均の約2倍、極端な現象は約3倍で動くという「2x／3x」の見方から、これまでの予測と政治の前提を問い直します。', '弱点を隠さず公開して投資機会に変える「DRA（民主主義圏・レジリエンス共同体）」、企業の生存能力を測る「レジリエンス・スコア」、脱炭素とレジリエンスを一体にした「生存規格」などを提案しています。'],
+      ['DRA', 'レジリエンス・スコア', '2x／3x', '緩和と適応']],
+    en: ['DRA: a resilience alliance', 'Face the physical limits squarely and turn disclosed weaknesses into investment opportunities. Mitigation and adaptation as one.',
+      ['The series “Survival Redesign” starts from a “2x/3x” reading — land warming at about twice the global average and extremes at about three times — and questions the assumptions of past forecasts and politics.', 'It proposes a Democratic Resilience Alliance (DRA) that makes weaknesses public and turns them into investment, a resilience score that measures how well firms can survive, and a “survival standard” combining decarbonisation and resilience.'],
+      ['DRA', 'Resilience score', '2x/3x', 'Mitigation + adaptation']],
+    series: ['生存の再設計'], rel: ['risk', 'club'] },
+];
+
+/* ---- 表示 -------------------------------------------------------------------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let lang = 'en';
+try { const s = localStorage.getItem('cwm-lang'); if (s === 'en' || s === 'ja') lang = s; } catch (e) {}
+const qs = new URLSearchParams(location.search);
+if (qs.get('lang') === 'en' || qs.get('lang') === 'ja') lang = qs.get('lang');
+let DATA = [], BY = {}, UPDATED = '';
+const IDX = Object.fromEntries(IDEAS.map(x => [x.id, x]));
+const t = x => (lang === 'ja' ? x.ja : x.en);
+function fmtDate(d) { const [y, m, dd] = d.split('-'); return lang === 'ja' ? `${y}年${+m}月${+dd}日` : new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+
+// カードの記事：指定の記事（順番どおり）→ 連載の記事（連載の順）。表示言語の版があればそちら
+function articlesOf(x) {
+  const base = [];
+  (x.ids || []).forEach(id => BY[id] && base.push(BY[id]));
+  (x.series || []).forEach(s => DATA.filter(a => a.lang === 'ja' && a.series && a.series.ja === s).sort((p, q) => p.so - q.so).forEach(a => base.push(a)));
+  const seen = new Set(), out = [];
+  for (const a of base) {
+    const p = a.pair && BY[a.pair];
+    const v = a.lang === lang ? a : (p && p.lang === lang ? p : a);
+    if (!seen.has(v.id)) { seen.add(v.id); out.push(v); }
+  }
+  // 英語表示では、英語版のある記事を先に
+  if (lang === 'en') return [...out.filter(a => a.lang === 'en'), ...out.filter(a => a.lang !== 'en')];
+  return out;
+}
+function countLabel(x) {
+  const a = articlesOf(x), n = a.filter(v => v.lang === lang).length;
+  if (lang === 'ja') return `記事 ${a.length} 本`;
+  return n ? `${n} in English${a.length > n ? ` · ${a.length - n} in Japanese` : ''}` : `${a.length} in Japanese`;
+}
+function cardHTML(x) {
+  const [title, short] = t(x);
+  const c = `var(--c-${GROUPS[x.g] ? GROUPS[x.g].c : x.g})`;
+  if (x.big) return `<button class="card big" data-open="${x.id}" style="--c:${c}"><span class="ic" aria-hidden="true">${x.icon}</span><div><b>${esc(title)}</b><span class="s">${esc(short)}</span><span class="n">${countLabel(x)} →</span></div></button>`;
+  return `<button class="card" data-open="${x.id}" style="--c:${c}"><span class="ic" aria-hidden="true">${x.icon}</span><b>${esc(title)}</b><span class="s">${esc(short)}</span><span class="n">${countLabel(x)} →</span></button>`;
+}
+function render() {
+  const of = g => IDEAS.filter(x => x.g === g);
+  const pill = g => `<div class="pillar"><b>${esc(t(GROUPS[g]))}</b><div class="cards">${of(g).map(cardHTML).join('')}</div></div>`;
+  $('core').innerHTML = `<div class="grid">${cardHTML(IDX.whole)}</div><div class="pillars" style="margin-top:12px">${pill('what')}${pill('who')}${pill('how')}</div>`;
+  $('basis').innerHTML = ['eco', 'fair', 'demo', 'surv'].map(g => `<h3 class="grp" style="--c:var(--c-${g})">${esc(t(GROUPS[g]))}</h3><div class="grid">${of(g).map(cardHTML).join('')}</div>`).join('');
+  $('upd').textContent = UPDATED ? (lang === 'ja' ? `記事一覧の更新：${fmtDate(UPDATED)}` : `Article list updated ${fmtDate(UPDATED)}`) : '';
+}
+
+function openPanel(id, push) {
+  const x = IDX[id]; if (!x) return;
+  const [title, short, paras, terms] = t(x);
+  const grp = GROUPS[x.g] ? t(GROUPS[x.g]) : (lang === 'ja' ? '統合案' : 'The integrated plan');
+  const arts = articlesOf(x), first = arts[0], rest = arts.slice(1);
+  const jaTag = a => (lang === 'en' && a.lang === 'ja' ? ' <span class="ja-only">· Japanese</span>' : '');
+  const item = a => `<li><a href="${a.url}" rel="noopener">${esc(a.title)}<small>${a.src === 'note' ? 'note' : 'Substack'} · ${fmtDate(a.date)}${jaTag(a)}</small></a></li>`;
+  const sLinks = (x.series || []).map(s => { const a = DATA.find(v => v.series && v.series.ja === s); const nm = a ? (lang === 'ja' ? a.series.ja : a.series.en) : s;
+    return `<a href="./?series=${encodeURIComponent(s)}&lang=${lang === 'ja' ? 'ja' : 'en'}">${lang === 'ja' ? `記事検索で「${esc(nm)}」をすべて見る` : `All of “${esc(nm)}” in the article search`} →</a>`; }).join('');
+  const ext = (x.links || []).map(l => `<a class="pri" href="${lang === 'ja' ? l[2] : l[3]}">${esc(lang === 'ja' ? l[0] : l[1])} ↗</a>`).join('');
+  const rel = (x.rel || []).filter(r => IDX[r]).map(r => `<button data-open="${r}">${IDX[r].icon} ${esc(t(IDX[r])[0])}</button>`).join('');
+  const c = `var(--c-${GROUPS[x.g] ? GROUPS[x.g].c : x.g})`;
+  $('panel').innerHTML = `<div class="pn" style="--c:${c}"><header><span class="ic" aria-hidden="true">${x.icon}</span><div class="g">${esc(grp)}</div><h2 id="pTitle">${esc(title)}</h2><button class="x" data-close aria-label="${lang === 'ja' ? '閉じる' : 'Close'}">×</button></header>
+    <div class="body">
+      <div class="desc">${paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      <div class="terms">${terms.map(w => `<span>${esc(w)}</span>`).join('')}</div>
+      ${first ? `<h4>${lang === 'ja' ? 'まず読む' : 'Read first'}</h4><a class="first" href="${first.url}" rel="noopener"><small>${first.src === 'note' ? 'note' : 'Substack'} · ${fmtDate(first.date)}${jaTag(first)}</small><b>${esc(first.title)}</b></a>` : ''}
+      ${rest.length ? `<h4>${lang === 'ja' ? `関連する記事（${rest.length}本）` : `More articles (${rest.length})`}</h4><ul class="alist">${rest.map(item).join('')}</ul>` : ''}
+      ${ext || sLinks ? `<div class="links">${ext}${sLinks}</div>` : ''}
+      ${rel ? `<h4>${lang === 'ja' ? 'つながる提案' : 'Related ideas'}</h4><div class="rel">${rel}</div>` : ''}
+    </div></div>`;
+  const d = $('panel');
+  if (!d.open) d.showModal();
+  d.querySelector('.body').scrollTop = 0;
+  if (push !== false) history.replaceState(null, '', '#' + id);
+}
+function closePanel() { const d = $('panel'); if (d.open) d.close(); }
+$('panel').addEventListener('close', () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
+$('panel').addEventListener('click', e => { if (e.target === $('panel')) closePanel(); });
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.className = l;
+  try { localStorage.setItem('cwm-lang', l); } catch (e) {}
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  const q = l === 'ja' ? '?lang=ja' : '';
+  document.querySelectorAll('a[data-home]').forEach(a => a.setAttribute('href', '../' + q));
+  document.querySelectorAll('a[data-keep]').forEach(a => a.setAttribute('href', (a.getAttribute('href').split('?')[0]) + q));
+  document.querySelectorAll('a[data-site]').forEach(a => a.setAttribute('href', '../rewrite/' + q));
+  document.title = l === 'ja' ? '提案マップ — ClimateWatchMan' : 'Map of proposals — ClimateWatchMan';
+  if (DATA.length) { render(); const id = $('panel').open && location.hash.slice(1); if (id) openPanel(id, false); }
+}
+
+document.addEventListener('click', e => {
+  const lb = e.target.closest('button[data-lang]'); if (lb) { setLang(lb.dataset.lang); return; }
+  const o = e.target.closest('[data-open]'); if (o) { openPanel(o.dataset.open); return; }
+  if (e.target.closest('[data-close]')) closePanel();
+});
+
+setLang(lang);
+fetch('data.json').then(r => r.json()).then(d => {
+  DATA = d.articles; UPDATED = d.updated;
+  DATA.forEach(a => (BY[a.id] = a));
+  render();
+  const id = location.hash.slice(1); if (IDX[id]) openPanel(id, false);
+}).catch(() => { $('core').innerHTML = '<p>Could not load the article list.</p>'; });
+</script>
+</body>
+</html>

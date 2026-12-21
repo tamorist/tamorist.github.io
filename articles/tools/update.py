@@ -63,6 +63,9 @@ DIALOGUE = r"with Grok|with ChatGPT|with AI|論点別対話|^Dialogue|追加の�
 
 # --- Japanese/English pairs: Substack slug -> unique part of the note title --------------
 PAIRS = {
+    "steering-within-limits-the-proposal": "限界の内側で、舵を取る：提案の概説",
+    "beyond-the-15c-illusion-how-rate": "「1.5℃」という幻想の裏で",
+    "physical-reality-vs-political-reality": "（考察）「物理の現実」と「政治の現実」",
     "the-first-step-a-blueprint-and-the": "地球のOSを書き換える（8）",
     "why-climate-campaigns-keep-losing": "地球のOSを書き換える（7）",
     "scaling-without-a-world-government": "地球のOSを書き換える（6）",

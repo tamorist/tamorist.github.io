@@ -1,6 +1,159 @@
 {
-"updated": "2026-12-09",
+"updated": "2026-12-20",
 "articles": [
+{
+"id": "steering-within-limits-the-proposal",
+"src": "substack",
+"lang": "en",
+"title": "Steering Within Limits: The Proposal in Brief",
+"url": "https://ttmori.substack.com/p/steering-within-limits-the-proposal",
+"date": "2026-12-20",
+"series": {
+"ja": "限界の内側で、舵を取る",
+"en": "Steering Within Limits"
+},
+"themes": [
+"proposal"
+],
+"level": 1,
+"kind": "article",
+"excerpt": "A call for global cooperation to redesign the systems of our civilization, within the planet’s physical limits and for the rights of future generations",
+"pair": "nc008a6247f7a",
+"o": 346,
+"so": 346
+},
+{
+"id": "nc008a6247f7a",
+"src": "note",
+"lang": "ja",
+"title": "限界の内側で、舵を取る：提案の概説 ―― 地球の物理的な限界の内側で、未来世代の権利のために、文明のシステムを再設計するグローバル協力の呼びかけ",
+"url": "https://note.com/ttmori/n/nc008a6247f7a",
+"date": "2026-12-20",
+"series": {
+"ja": "限界の内側で、舵を取る",
+"en": "Steering Within Limits"
+},
+"themes": [
+"proposal"
+],
+"level": 1,
+"kind": "article",
+"excerpt": "限界の内側で、舵を取る：提案の概説地球の物理的な限界の内側で、未来世代の権利のために、文明のシステムを再設計するグローバル協力の呼びかけ 研究者・団体・機関の方へ ―― 第2版（2026年12月、草案） 要旨 持続可能な経済への移行の結末は、2つしかありません。成功するか、失敗して、どの国も逃れられないかです。しかし、",
+"pair": "steering-within-limits-the-proposal",
+"o": 345,
+"so": 345
+},
+{
+"id": "nf03758acb8cc",
+"src": "note",
+"lang": "ja",
+"title": "「将来のCCSで埋めるから大丈夫」は本当か？ 気候対策を先延ばしにする“夢の技術”の構造と現実",
+"url": "https://note.com/ttmori/n/nf03758acb8cc",
+"date": "2026-12-18",
+"series": null,
+"themes": [
+"decarb",
+"science"
+],
+"level": 2,
+"kind": "article",
+"excerpt": "もし明日、橋の設計を任されたエンジニアがこう言ったとしたら、あなたはその橋を渡りたいと思うでしょうか。 「振動で橋が崩れるリスクは、正確な時期が分からないので計算から除外しました。その代わり、まだ完成していない新素材が将来支えてくれる前提で設計してあります」 建築や航空機の世界であれば、このような設計は即座に失格になり",
+"o": 344
+},
+{
+"id": "beyond-the-15c-illusion-how-rate",
+"src": "substack",
+"lang": "en",
+"title": "Beyond the “1.5°C” Illusion: How Rate-Induced Tipping Exposes the Blind Spot in Climate Predictions and Governance",
+"url": "https://ttmori.substack.com/p/beyond-the-15c-illusion-how-rate",
+"date": "2026-12-11",
+"series": null,
+"themes": [
+"science",
+"democracy"
+],
+"level": 2,
+"kind": "article",
+"excerpt": "",
+"pair": "n2710ecaa7206",
+"o": 343
+},
+{
+"id": "n2710ecaa7206",
+"src": "note",
+"lang": "ja",
+"title": "「1.5℃」という幻想の裏で起きていること ―― レイト・ティッピングが暴く気候予測の盲点と意思決定の欠陥",
+"url": "https://note.com/ttmori/n/n2710ecaa7206",
+"date": "2026-12-11",
+"series": null,
+"themes": [
+"science",
+"democracy"
+],
+"level": 2,
+"kind": "article",
+"excerpt": "現在、世界の平均気温は長期平均で産業革命前比1.5℃付近に達し、エルニーニョ現象などの影響が重なる月平均では2℃を軽く超える局面が観測されている。 この状況に対し、「2℃がティッピングポイント（臨界点）の閾値だとしても、それは数十年単位の長期平均の話であり、一時的な超過なら直ちに地球システムが崩壊するわけではない」とい",
+"pair": "beyond-the-15c-illusion-how-rate",
+"o": 342
+},
+{
+"id": "climate-briefings-and-analysis-from",
+"src": "substack",
+"lang": "en",
+"title": "Climate Briefings & Analysis: From Earth Systems to Social Dynamics",
+"url": "https://ttmori.substack.com/p/climate-briefings-and-analysis-from",
+"date": "2026-12-11",
+"series": null,
+"themes": [
+"science",
+"democracy",
+"proposal"
+],
+"level": 1,
+"kind": "guide",
+"excerpt": "",
+"o": 341
+},
+{
+"id": "physical-reality-vs-political-reality",
+"src": "substack",
+"lang": "en",
+"title": "Physical Reality vs Political Reality: Anderson, Carney and the Fault Line in Climate Policy",
+"url": "https://ttmori.substack.com/p/physical-reality-vs-political-reality",
+"date": "2026-12-10",
+"series": {
+"ja": "気候変動関連の情報発信",
+"en": "Climate communication"
+},
+"themes": [
+"science",
+"democracy"
+],
+"level": 2,
+"kind": "article",
+"excerpt": "Two recent videos, one from a climate scientist and one from a prime minister, show exactly where today’s climate policy breaks down.",
+"pair": "nb0186022aefc",
+"o": 340,
+"so": 337
+},
+{
+"id": "n1d86a64599c1",
+"src": "note",
+"lang": "ja",
+"title": "【ショートガイド】気候崩壊を回避する「システム再設計」のためのオープン・ナビゲーション ―― 危機の本質理解から、経済・民主主義OSの書き換えへ",
+"url": "https://note.com/ttmori/n/n1d86a64599c1",
+"date": "2026-12-10",
+"series": null,
+"themes": [
+"economy",
+"democracy",
+"proposal"
+],
+"level": 1,
+"kind": "guide",
+"excerpt": "【ショートガイド】気候崩壊を回避する「システム再設計」のためのオープン・ナビゲーション〜 危機の本質理解から、経済・民主主義OSの書き換えへ 〜 気候危機の真実、そして私たちが向き合うべき社会システムの構造的限界についての論考記事を整理した、ナビゲーションページ（ショート版）です。 既存メディアの報道や個人の省エネ努力",
+"o": 339
+},
 {
 "id": "the-first-step-a-blueprint-and-the",
 "src": "substack",
@@ -41,6 +194,7 @@
 "level": 2,
 "kind": "article",
 "excerpt": "「物理の現実」と「政治の現実」――アンダーソンとカーニー、2本の動画が映す気候政策の断層はじめに：なぜこの2本を並べるのか片方は、「2℃に抑える扉は閉じつつある」と警告する科学者の話です。もう片方は、「規制よりも投資とインセンティブで進める」と方針転換を語る政治家の話です。 一見すると、立場の違う2人がそれぞれの意見を",
+"pair": "physical-reality-vs-political-reality",
 "o": 337,
 "so": 335
 },
@@ -61,7 +215,7 @@
 ],
 "level": 1,
 "kind": "guide",
-"excerpt": "1. （動画紹介と分析）「ケビン・アンダーソン：地球温暖化を2℃に抑える扉は閉じつつある」ほか 2. 「物理の現実」と「政治の現実」――アンダーソンとカーニー、2本の動画が映す気候政策の断層 3. 「国家緊急ブリーフィング（NEB）」と映画が動かした英国の社会と議会――科学的現実、請願討論、そして「市民から問いかける民",
+"excerpt": "本記事は、気候変動をめぐる最新の科学的知見（ティッピングポイントや気候力学など）から、政治・経済の意思決定構造、メディアや社会心理の分析まで、幅広い視点で書いた論考・情報発信のまとめ（目次）です。具体的な制度設計や政策提言とは切り分け、私たちが直面している現実の「構造」を多角的に読み解くためのリサーチ・アーカイブとして",
 "o": 336,
 "so": 333
 },

@@ -77,5 +77,31 @@
  "n04fd16dd82df": {
   "kind": "article",
   "level": 2
+ },
+ "n2710ecaa7206": {
+  "themes": [
+   "science",
+   "democracy"
+  ]
+ },
+ "nf03758acb8cc": {
+  "themes": [
+   "decarb",
+   "science"
+  ],
+  "level": 2
+ },
+ "n1d86a64599c1": {
+  "kind": "guide",
+  "level": 1
+ },
+ "climate-briefings-and-analysis-from": {
+  "kind": "guide",
+  "level": 1,
+  "themes": [
+   "science",
+   "democracy",
+   "proposal"
+  ]
  }
 }

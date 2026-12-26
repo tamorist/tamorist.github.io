@@ -128,6 +128,14 @@
   @media (max-width: 760px) { .author { grid-template-columns: 1fr; } }
 
   footer { padding: 32px 0 48px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--faint); }
+  /* クイズへの入口 */
+  .quizcard { display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; background: #ffd76a; color: var(--ink); border-radius: 20px; padding: 24px 28px; margin-top: 32px; text-decoration: none; }
+  .quizcard b { display: block; font-size: 23px; line-height: 1.4; font-weight: 900; }
+  .quizcard .d { display: block; font-size: 14.5px; line-height: 1.7; margin-top: 4px; }
+  .quizcard .go { flex-shrink: 0; background: var(--ink); color: #fff; font-weight: 800; font-size: 15px; border-radius: 999px; padding: 11px 22px; }
+  .quizcard:hover .go { background: #000; }
+  .quizwrap + section { padding-top: 56px; }
+  @media (max-width: 640px) { .quizcard { flex-direction: column; align-items: flex-start; padding: 20px; } .quizcard b { font-size: 21px; } }
   /* ヘッダ：記事・科学・提案への常設リンク */
   .navl { margin-left: auto; display: flex; gap: 6px; }
   .navl a { text-decoration: none; font-weight: 700; font-size: 12.5px; border-radius: 999px; padding: 4px 11px; white-space: nowrap; background: #fffdf8; border: 1px solid #d9d2c4; color: #1d1f1c; }
@@ -161,6 +169,14 @@
     <p><span class="ja">気候危機の全体像、いまの排出が確定させる未来の犠牲者、毎日の食事から変えられること、根っこにある経済の問題、そして減らすほど得をするようにルールを書き換える解決の提案。それぞれの入口から、ひとつの問題がつながって見えるように作った、小さなサイト集です。数字にはすべて出典をつけ、私たち自身の概算にはそう書いています。</span><span class="en">The whole picture of the climate crisis, the future deaths today’s emissions lock in, what we can change starting with our plates, the economics at the root, and a proposal to rewrite the rules so that cutting pays. A small collection of sites, each a different way into one connected problem. Every number is sourced, and our own estimates are labelled as such.</span></p>
   </div>
 </header>
+
+<div class="wrap quizwrap">
+  <a class="quizcard" href="https://tamorist.github.io/climate-quiz/">
+    <span><b><span class="ja">クイズで学ぶ気候クライシス</span><span class="en">Climate Crisis Quiz (in Japanese)</span></b>
+      <span class="d"><span class="ja">1ページ1問の三択クイズ。毎日変わる10問のほか、レベル別・分野別にも選べます。</span><span class="en">One three-choice question per page, with a different set of ten each day. Japanese only for now.</span></span></span>
+    <span class="go"><span class="ja">今日の10問に挑戦</span><span class="en">Open the quiz</span></span>
+  </a>
+</div>
 
 <section>
   <div class="wrap">
